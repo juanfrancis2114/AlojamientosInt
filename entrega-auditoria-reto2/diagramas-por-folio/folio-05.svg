@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 274" role="img" aria-labelledby="title desc">
+<title id="title">Cómo se conecta Kawsay con Booking</title>
+<desc id="desc">Cuatro recorridos: el huésped reserva desde Booking hacia Kawsay; recepción accede mediante la web y el BFF; Kawsay consulta y guarda en Supabase; Kawsay envía eventos de stock a CloudAMQP y Booking los recibe. Las cajas Kawsay repetidas representan el mismo backend.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#254d43"/></marker></defs>
+<style>text{font-family:Arial,sans-serif;fill:#183f36;font-size:12px}.heading{font-size:12px;font-weight:bold}.box{fill:#f4f7f5;stroke:#8ea99d;stroke-width:1.3}.kawsay{fill:#dceddf;stroke:#3c7758;stroke-width:1.5}.booking{fill:#e4effb;stroke:#648bb4;stroke-width:1.3}.label{font-size:10px;fill:#385a50}.line{stroke:#254d43;stroke-width:1.8;fill:none;marker-end:url(#arrow)}.center{text-anchor:middle}</style>
+<rect width="690" height="274" rx="8" fill="#fff"/>
+<text x="7" y="15" class="heading">1. Reserva desde Booking</text>
+<rect x="7" y="24" width="108" height="31" rx="5" class="box"/><text x="61" y="44" class="center">Huésped</text>
+<path d="M115 40H153" class="line"/>
+<rect x="156" y="24" width="130" height="31" rx="5" class="booking"/><text x="221" y="44" class="center">Booking Central</text>
+<text x="381" y="33" class="label center">API REST por HTTPS</text><path d="M286 45H471" class="line"/>
+<rect x="475" y="24" width="198" height="31" rx="5" class="kawsay"/><text x="574" y="44" class="center">Backend Kawsay</text>
+<text x="7" y="77" class="heading">2. Administración y recepción del hotel</text>
+<rect x="7" y="86" width="108" height="31" rx="5" class="box"/><text x="61" y="106" class="center">Recepcionista</text>
+<path d="M115 102H145" class="line"/><rect x="149" y="86" width="113" height="31" rx="5" class="box"/><text x="205" y="106" class="center">Web Kawsay</text>
+<path d="M262 102H292" class="line"/><rect x="296" y="86" width="143" height="31" rx="5" class="box"/><text x="367" y="106" class="center">BFF (servidor web)</text>
+<path d="M439 102H471" class="line"/><rect x="475" y="86" width="198" height="31" rx="5" class="kawsay"/><text x="574" y="106" class="center">Backend Kawsay</text>
+<text x="7" y="139" class="heading">3. Almacenamiento de los datos</text>
+<rect x="7" y="148" width="157" height="31" rx="5" class="kawsay"/><text x="85" y="168" class="center">Backend Kawsay</text>
+<text x="318" y="156" class="label center">Consulta y guarda datos</text><path d="M164 170H471" class="line"/>
+<rect x="475" y="148" width="198" height="31" rx="5" class="box"/><text x="574" y="168" class="center">Supabase (base de datos)</text>
+<text x="7" y="201" class="heading">4. Sincronización del stock por eventos</text>
+<rect x="7" y="210" width="157" height="31" rx="5" class="kawsay"/><text x="85" y="230" class="center">Backend Kawsay</text>
+<text x="216" y="219" class="label center">Publica stock</text><path d="M164 234H266" class="line"/>
+<rect x="270" y="210" width="160" height="31" rx="5" class="box"/><text x="350" y="230" class="center">CloudAMQP / RabbitMQ</text>
+<text x="452" y="204" class="label center">Entrega eventos</text><path d="M430 234H471" class="line"/>
+<rect x="475" y="210" width="198" height="31" rx="5" class="booking"/><text x="574" y="230" class="center">Booking Central</text>
+<text x="7" y="261" class="label">Verde = el mismo backend Kawsay: gateway + 8 microservicios. Flechas = dirección del flujo indicado.</text>
+</svg>

@@ -1,15 +1,35 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { api } from './api';
+import { api, integrationMode } from './api';
 import { BookingContext } from './context';
 import { initialDates } from './utils';
 export default function BookingProvider({ children }) {
   const [user, setUser] = useState(null);
+  const [integrated, setIntegrated] = useState(false);
+  useEffect(() => {
+    integrationMode()
+      .then((mode) => setIntegrated(mode === 'azure'))
+      .catch(() => {});
+  }, []);
   const [authLoading, setAuthLoading] = useState(true);
   const [cities, setCities] = useState([]);
   const [search, setSearch] = useState(() => ({
     ...initialDates(),
+    ...(() => {
+      const q = new URLSearchParams(window.location.search);
+      return /^\d{4}-\d{2}-\d{2}$/.test(q.get('checkin') || '') &&
+        /^\d{4}-\d{2}-\d{2}$/.test(q.get('checkout') || '')
+        ? {
+            checkin: q.get('checkin'),
+            checkout: q.get('checkout'),
+            adults: String(Math.min(20, Math.max(1, Number(q.get('adults')) || 1))),
+          }
+        : {};
+    })(),
     city: '',
-    adults: '2',
+    adults:
+      new URLSearchParams(window.location.search)
+        .get('adults')
+        ?.match(/^(?:[1-9]|1[0-9]|20)$/)?.[0] || '2',
     rooms: '1',
   }));
   const [modal, setModal] = useState(null);
@@ -31,7 +51,9 @@ export default function BookingProvider({ children }) {
       .finally(() => {
         if (active) setAuthLoading(false);
       });
-    return () => {active = false;};
+    return () => {
+      active = false;
+    };
   }, [notify]);
   useEffect(() => {
     let active = true;
@@ -60,6 +82,7 @@ export default function BookingProvider({ children }) {
   const value = useMemo(
     () => ({
       user,
+      integrated,
       setUser,
       authLoading,
       cities,
@@ -73,7 +96,20 @@ export default function BookingProvider({ children }) {
       refresh,
       logout,
     }),
-    [user, authLoading, cities, search, modal, open, close, notify, revision, refresh, logout],
+    [
+      user,
+      integrated,
+      authLoading,
+      cities,
+      search,
+      modal,
+      open,
+      close,
+      notify,
+      revision,
+      refresh,
+      logout,
+    ],
   );
   return (
     <BookingContext.Provider value={value}>

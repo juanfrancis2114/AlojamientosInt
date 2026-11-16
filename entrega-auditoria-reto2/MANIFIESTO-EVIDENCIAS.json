@@ -1,0 +1,465 @@
+{
+  "reviewDate": "2026-11-15",
+  "mode": "Documental y estatica; no se ejecutaron operaciones contra produccion",
+  "sourceFiles": [
+    {
+      "file": "contracts/canonical/rda2-v2.2.0/alojamientos-openapi-v2.yaml",
+      "sha256": "e9273fc5bc3b77edf6d70e31ac34221bbce7c826a5bc5798b20e9296a7d74bd6"
+    },
+    {
+      "file": ".github/workflows/ci.yml",
+      "sha256": "a05bc4053e8487a9fa0fa342cdf325828c0c78045f8143529e9415383f5aa439"
+    },
+    {
+      "file": "package.json",
+      "sha256": "6a35eece289a7ed48ae04cca2dfe6dc5d383365f01ff649782f78aae3d59da3c"
+    },
+    {
+      "file": "src/main.ts",
+      "sha256": "337fea8dcc888cbda499f4afba6feb182ac2664158fb5e84952b5608068382c1"
+    },
+    {
+      "file": "src/modules/alojamientos/canonical-contract.ts",
+      "sha256": "3a6e60fac3a7e63fb8a3c1575195d6cfa3f3de046d2987c415f18f4e4fc03cef"
+    },
+    {
+      "file": "src/modules/alojamientos/canonical-router.ts",
+      "sha256": "3c3e2e872043bd795449cf2d534f50f47a9a4dfddc2a89417177539d6ef180fc"
+    },
+    {
+      "file": "src/modules/alojamientos/azure-web.ts",
+      "sha256": "269b45d99babfe211c16379b3ec5915ab1f0844798229d3642d7974f1903fa15"
+    },
+    {
+      "file": "src/modules/alojamientos/jwt-auth.ts",
+      "sha256": "4fa9cfee2c471179780702889abca09ab9fb013822f982982067225b91961dbe"
+    },
+    {
+      "file": "microservices/runtime/main.cjs",
+      "sha256": "ba0386a20c7f54392a98664978c0aed3e4c0e11e2e926cb8f57a1f3c76cd3e95"
+    },
+    {
+      "file": "microservices/runtime/gateway.cjs",
+      "sha256": "9cf866ce89d01ee4ba72262e83d344acd3840df82217a787e3446d563aca7c5a"
+    },
+    {
+      "file": "microservices/runtime/shared.cjs",
+      "sha256": "8bd78ec199ff8778df43a9de5f210a1eb03180df27f2cea8cf54286ea01b6fd3"
+    },
+    {
+      "file": "microservices/runtime/ms_catalog.cjs",
+      "sha256": "ccc8fdd55b9ee2b3fee29b1d76e021739a7beed8187b90a2dc196d8cb7186327"
+    },
+    {
+      "file": "microservices/runtime/ms_rooms.cjs",
+      "sha256": "a90a241af642320dddad17e34e4b0b5c9d05af5bf1b33ff2b45d1c91d871ab53"
+    },
+    {
+      "file": "microservices/runtime/ms_inventory.cjs",
+      "sha256": "bd79060e2d27f3abaafc0e3185b80e1e745952793b9cd1bec1d836bf6c2b7405"
+    },
+    {
+      "file": "microservices/runtime/ms_orders.cjs",
+      "sha256": "55c8678fe1ac0a7e655486e5455f3706444cd89a569451902d9d3d71cfdc059f"
+    },
+    {
+      "file": "microservices/runtime/ms_pricing.cjs",
+      "sha256": "009c04776a0a22d72925eb4f67a1ed8875fcd3ef43e2631a404b25dcb1dde8a3"
+    },
+    {
+      "file": "microservices/runtime/ms_clients.cjs",
+      "sha256": "bf668cd1ed77fd01c95c2c152201b4c56a041c98ff3df3e24505ec143cfa7b48"
+    },
+    {
+      "file": "microservices/runtime/ms_reception.cjs",
+      "sha256": "566a496ce995b94da0b88c758aa1549d684df295448827e23323503a3b535663"
+    },
+    {
+      "file": "microservices/runtime/ms_housekeeping.cjs",
+      "sha256": "dff8b9be868deb01210aa8bccb79e0d420904793abf46a7f5ed2088168d5426f"
+    },
+    {
+      "file": "microservices/runtime/worker.cjs",
+      "sha256": "061ab9b157bb5d985f5c60cde36c4855b6cf67fa5b8bac721b247a007dc09ddf"
+    },
+    {
+      "file": "microservices/runtime/checkin-notifications.cjs",
+      "sha256": "001a3c6e05a2613a0f496f5b802bec2fd9d43b2670db961979c5aa8611f37f5e"
+    },
+    {
+      "file": "microservices/runtime/reception-time.cjs",
+      "sha256": "2ea14dd6b9881cb95351b54c7c04f184475e67caaf54ff2e50a4f6cf8b0f9a7e"
+    },
+    {
+      "file": "microservices/runtime/hotel-provisioning.cjs",
+      "sha256": "9b4cebb871bb834d9f2ad24940e5c685fe6533b33c9526416b93318c0ece1d9a"
+    },
+    {
+      "file": "microservices/runtime/geocoding.cjs",
+      "sha256": "8c52ef7d33c1bfb9bc4e8ae32affca6f3ed27f0fe8c2e1487e8672149bc6a60e"
+    },
+    {
+      "file": "test/microservices.cjs",
+      "sha256": "7a84f6a10e9f387a874549ea2422977810bad573a996ee7a6a51defa1627e88b"
+    },
+    {
+      "file": "test/canonical-integration.cjs",
+      "sha256": "d2d688bc3870d1bebc7407cc4cb68bf7c10edf11edf407ac6cca960933d01271"
+    },
+    {
+      "file": "test/pricing-channel.cjs",
+      "sha256": "7dbe2ca0c4e203ff9cb4c769d933d3b8fd5f06bff4919f6036150a6e8c359e13"
+    },
+    {
+      "file": "test/reception-time.cjs",
+      "sha256": "98325434ee48bd12fa79f7aad179cf4dd3d0e3966b01e599409156d6f7d75ab2"
+    },
+    {
+      "file": "test/containerapps.cjs",
+      "sha256": "024bfb43cef78bfffda5c7ce218cc89551fb891c6f94aa4d11feaf0543e60662"
+    },
+    {
+      "file": "test/gateway-health-cache.cjs",
+      "sha256": "42833637193f73fdbb3912ad4c52abf5111432a5023288c51e0096b164b9c382"
+    },
+    {
+      "file": "docs/datos-supabase.md",
+      "sha256": "b708ee6f8bb743f58b37e2f361a093de6a2a67baf5bf92bc23ec7d5d313301c7"
+    },
+    {
+      "file": "docs/precios-booking-base.md",
+      "sha256": "fcb788efa3fc668ecd3f7995b3d6d36b0b184cc6d235f15e394deb1e8d3c1f57"
+    },
+    {
+      "file": "docs/checkin-modo-pruebas.md",
+      "sha256": "3fdd4ba53e4adb1b9b2bc759a6068a9742d63d24e16da0da4436878217d0b236"
+    },
+    {
+      "file": "docs/migracion-containerapps-dockerhub.md",
+      "sha256": "105b744dec485bc90124402ea3b88629a94ee5f403c3a6b2b7949c25d9a189e6"
+    },
+    {
+      "file": "docs/comparacion-mejoras-integracion.md",
+      "sha256": "4540cc049d0424b6e384d2efebe4308fa5bd2105af1f74670265dfe7b88bb399"
+    },
+    {
+      "file": "docs/mapa-direcciones.md",
+      "sha256": "982f50a3ee923367e9d7f48ea7af054879de78ae217359b1728241ac2dbad0bf"
+    }
+  ],
+  "academicInputs": [
+    {
+      "file": "TEMAS RETO 2 INTEGRACION DE SISTEMAS.docx",
+      "sha256": "1aa46d21a18833c030d6fd3b379446e48a3a242179118a6bcdd488e1fc7af58b",
+      "title": "Temario semanas 7 a 11",
+      "headings": []
+    },
+    {
+      "file": "practica semana 1 (1).html",
+      "sha256": "47a7c4c6d7868936a3f4dc1a02fc3e35727abab54b89a5d9db6d8e23fbe5bf52",
+      "title": "Semana 1 · Laboratorio API base",
+      "headings": [
+        "Verificar el entorno de trabajo",
+        "Instalar el CLI de NestJS",
+        "Crear el proyecto base",
+        "Habilitar Swagger / OpenAPI",
+        "Diseñar el contrato antes de programar",
+        "Generar el recurso Productos",
+        "Implementar el primer endpoint funcional",
+        "Probar el endpoint en Swagger UI",
+        "Caso propuesto para la práctica",
+        "Documentar, confirmar y subir tu trabajo"
+      ]
+    },
+    {
+      "file": "practica semana 2 (1).html",
+      "sha256": "66a5a4e23396ef10d54b94c2bebe16d03ca9048ca532b6ab74416a9234a16dec",
+      "title": "Semana 2 · Laboratorio CRUD REST",
+      "headings": [
+        "Verificar el entorno de trabajo",
+        "Crear (o recuperar) el proyecto base",
+        "Generar el módulo de Productos y el primer GET",
+        "Diseñar el contrato CRUD completo",
+        "Implementar POST (crear) con validación por DTO",
+        "Implementar PUT (reemplazo) y PATCH (parcial)",
+        "Implementar DELETE (idempotente)",
+        "Probar todo el CRUD de forma sistemática",
+        "Enlaces HATEOAS mínimos",
+        "Documentar, confirmar y subir tu trabajo"
+      ]
+    },
+    {
+      "file": "web-practica (4).html",
+      "sha256": "389c4ad4dd72a893abc1acd367b6f6e672fa75a03a7ae5693ef755e54b2c1ea3",
+      "title": "Semana 3 · Laboratorio gRPC (NestJS)",
+      "headings": [
+        "Verificar el entorno",
+        "Crear el proyecto NestJS",
+        "Instalar las dependencias de gRPC",
+        "Crear el contrato productos.proto",
+        "Configurar main.ts como microservicio gRPC",
+        "Implementar el controlador (unary + server streaming)",
+        "Crear el cliente de prueba en Node.js puro",
+        "Probar el manejo de errores gRPC",
+        "Agrega un segundo método server streaming",
+        "Documentar y subir tu trabajo"
+      ]
+    },
+    {
+      "file": "web-practica-v2 (1).html",
+      "sha256": "2b10525a819a85abd559cfb82829a484d04e284d179f64ea16168057c28ddc5f",
+      "title": "Semana 4 · Laboratorio GraphQL · v2",
+      "headings": [
+        "Verificar el entorno",
+        "Crear el proyecto e instalar las dependencias fijadas",
+        "Definir el tipo y el resolver",
+        "Registrar el módulo GraphQL en AppModule",
+        "Explorar y probar con Apollo Sandbox",
+        "Comprobar la ventaja frente a REST",
+        "Conectar el resolver a una API REST real",
+        "Agregar un campo con argumento",
+        "Documentar y subir tu trabajo"
+      ]
+    },
+    {
+      "file": "web-practica (5).html",
+      "sha256": "e7607e6a3e490d2f3cfb58477dfc22add7ef36704c41260d347679ae122757ac",
+      "title": "Semana 5 · Reto 1",
+      "headings": [
+        "Verificar el entorno",
+        "Levantar RabbitMQ",
+        "Crear el proyecto del servicio SOA",
+        "Definir el contrato (WSDL) y la implementación",
+        "Registrar el servicio SOAP con Express y ver el WSDL",
+        "Publicar un evento en RabbitMQ (tu mini-ESB)",
+        "Comprobar el evento en RabbitMQ",
+        "Crear un consumidor que escuche la cola",
+        "Frontend MVC (NestJS) que consuma el servicio SOA",
+        "Documentar y subir tu trabajo"
+      ]
+    },
+    {
+      "file": "web-practica (1).html",
+      "sha256": "c8ecca236d055049f4b03f772e0787ad3afe20ad579aa65dde97733fab76203c",
+      "title": "Semana 6 · Saga de Pedidos",
+      "headings": [
+        "Verificar el entorno y RabbitMQ",
+        "Crear los 4 proyectos NestJS",
+        "nestjs-pedido-service : crear el pedido y publicar PedidoCreado",
+        "nestjs-inventario-service : reservar stock (coreografía)",
+        "nestjs-pago-service : procesar el pago",
+        "nestjs-notificaciones-service y prueba del flujo feliz completo",
+        "La compensación: simular un fallo de pago",
+        "Cerrar el círculo: InventarioLiberado de vuelta a Pedido",
+        "Implementar la versión orquestada",
+        "Documentar y subir tu trabajo"
+      ]
+    },
+    {
+      "file": "web-practica (2).html",
+      "sha256": "797f77f2a8bcf95afa64a967d7bdf6908973978c784485a160f7d223efebb6e3",
+      "title": "Semana 7 · Contratos y Validación",
+      "headings": [
+        "Verificar el entorno y recuperar el proyecto base",
+        "Instalar ajv y ajv-formats",
+        "Escribir el JSON Schema de Producto (schema-first)",
+        "Construir un JsonSchemaValidationPipe propio",
+        "Provocar y observar un error de validación",
+        "Versionar el esquema: agregar un campo opcional (compatible)",
+        "Reto: provocar un breaking change y detectarlo con un script",
+        "Cierre: comparar los tres enfoques de validación",
+        "Documentar y subir tu trabajo"
+      ]
+    },
+    {
+      "file": "web-practica (3).html",
+      "sha256": "350884f7d93c35fdf3f7f20a39948db0f8c1f356023efeb303bbf36c150faf9e",
+      "title": "Semana 8 · Kong Gateway",
+      "headings": [
+        "Verificar el entorno y tener nestjs-productos-api corriendo",
+        "Levantar Kong en modo DB-less con Docker Compose",
+        "Definir el service y la route hacia tu API de Productos",
+        "Probar que Kong reenvía correctamente (Proxy simple)",
+        "Aplicar el plugin rate-limiting",
+        "Propagar un encabezado de trazabilidad (X-Correlation-Id)",
+        "Cierre parcial: comparar con y sin Gateway",
+        "Patrón Aggregator/BFF: combinar REST + GraphQL",
+        "Documentar evidencia y cerrar en la bitácora",
+        "Documentar y subir tu trabajo"
+      ]
+    }
+  ],
+  "statistics": {
+    "folios": 40,
+    "totalWords": 11813,
+    "folioWords": [
+      {
+        "folio": 1,
+        "words": 269
+      },
+      {
+        "folio": 2,
+        "words": 276
+      },
+      {
+        "folio": 3,
+        "words": 248
+      },
+      {
+        "folio": 4,
+        "words": 265
+      },
+      {
+        "folio": 5,
+        "words": 216
+      },
+      {
+        "folio": 6,
+        "words": 225
+      },
+      {
+        "folio": 7,
+        "words": 215
+      },
+      {
+        "folio": 8,
+        "words": 202
+      },
+      {
+        "folio": 9,
+        "words": 247
+      },
+      {
+        "folio": 10,
+        "words": 256
+      },
+      {
+        "folio": 11,
+        "words": 253
+      },
+      {
+        "folio": 12,
+        "words": 259
+      },
+      {
+        "folio": 13,
+        "words": 253
+      },
+      {
+        "folio": 14,
+        "words": 205
+      },
+      {
+        "folio": 15,
+        "words": 252
+      },
+      {
+        "folio": 16,
+        "words": 245
+      },
+      {
+        "folio": 17,
+        "words": 264
+      },
+      {
+        "folio": 18,
+        "words": 235
+      },
+      {
+        "folio": 19,
+        "words": 250
+      },
+      {
+        "folio": 20,
+        "words": 250
+      },
+      {
+        "folio": 21,
+        "words": 255
+      },
+      {
+        "folio": 22,
+        "words": 252
+      },
+      {
+        "folio": 23,
+        "words": 211
+      },
+      {
+        "folio": 24,
+        "words": 247
+      },
+      {
+        "folio": 25,
+        "words": 248
+      },
+      {
+        "folio": 26,
+        "words": 225
+      },
+      {
+        "folio": 27,
+        "words": 257
+      },
+      {
+        "folio": 28,
+        "words": 219
+      },
+      {
+        "folio": 29,
+        "words": 219
+      },
+      {
+        "folio": 30,
+        "words": 256
+      },
+      {
+        "folio": 31,
+        "words": 236
+      },
+      {
+        "folio": 32,
+        "words": 233
+      },
+      {
+        "folio": 33,
+        "words": 256
+      },
+      {
+        "folio": 34,
+        "words": 233
+      },
+      {
+        "folio": 35,
+        "words": 261
+      },
+      {
+        "folio": 36,
+        "words": 246
+      },
+      {
+        "folio": 37,
+        "words": 261
+      },
+      {
+        "folio": 38,
+        "words": 250
+      },
+      {
+        "folio": 39,
+        "words": 267
+      },
+      {
+        "folio": 40,
+        "words": 290
+      }
+    ],
+    "diagrams": 13
+  },
+  "limitations": [
+    "Pruebas historicas no reejecutadas",
+    "Sin certificacion del estado actual de Azure",
+    "El estado de trabajo incluye cambios no registrados en Git",
+    "No se leyeron .env ni configuraciones privadas para generar esta entrega"
+  ]
+}

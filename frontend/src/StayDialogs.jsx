@@ -3,6 +3,7 @@ import { useBooking } from './context';
 import { useResource } from './useResource';
 import { AsyncForm } from './components';
 import { money } from './utils';
+import ReservationDetails from './ReservationDetails';
 export const escapeHtml = (value) =>
   String(value ?? '').replace(
     /[&<>"']/g,
@@ -12,7 +13,7 @@ export function invoiceHtml(invoice) {
   const e = escapeHtml;
   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(invoice.numero)}</title><style>body{font:16px system-ui;color:#214d42;max-width:850px;margin:40px auto;padding:24px}table{width:100%;border-collapse:collapse}td,th{padding:12px;text-align:left;border-bottom:1px solid #ddd}small{color:#667}h1{font-family:Georgia}strong{font-size:20px}</style></head><body><h1>Kawsay Estancias</h1><h2>Factura de demostración</h2><p>${e(invoice.numero)} · ${e(invoice.estado)} · versión ${e(invoice.version)}</p><p>${e(invoice.cliente.first_name)} ${e(invoice.cliente.last_name)}<br>${e(invoice.cliente.email)}<br>Documento: ${e(invoice.cliente.documento || 'No indicado')}<br>${e(invoice.cliente.direccion)}</p><p>Reserva ${e(invoice.reserva.localizador)} · ${e(invoice.reserva.entrada)} → ${e(invoice.reserva.salida)}</p><table><thead><tr><th>Detalle</th><th>Cantidad</th><th>Precio unitario</th><th>Importe</th></tr></thead><tbody>${invoice.detalles.map((d) => `<tr><td>${e(d.descripcion)}</td><td>${e(d.cantidad)}</td><td>${e(money(d.precio_unitario))}</td><td>${e(money(d.subtotal))}</td></tr>`).join('')}</tbody></table><p>Subtotal: ${e(money(invoice.subtotal))} · Impuestos de demostración: ${e(money(invoice.impuestos))}</p><strong>Total: ${e(money(invoice.total))}</strong><p><small>${e(invoice.aviso)}</small></p></body></html>`;
 }
-export function Invoice({ order }) {
+export function Invoice({ order, detailOnly = false }) {
   const resource = useResource('orders/' + order.order_id + '/invoice');
   const data = resource.data;
   if (resource.loading) return <p role="status">Consultando factura…</p>;
@@ -25,7 +26,7 @@ export function Invoice({ order }) {
   return (
     <article className="invoice-sheet">
       <p className="eyebrow dark">KAWSAY ESTANCIAS</p>
-      <h2 className="modal-title">Factura de demostración</h2>
+      <h2 className="modal-title">{detailOnly ? 'Detalle de la reserva' : 'Factura de demostración'}</h2>
       <p>
         {data.numero} · {data.estado === 'ANULADA' ? 'Anulada' : 'Emitida'} · versión {data.version}
       </p>
@@ -43,6 +44,7 @@ export function Invoice({ order }) {
       <p>
         Reserva {data.reserva.localizador} · {data.reserva.entrada} → {data.reserva.salida}
       </p>
+      <ReservationDetails reservation={data.reserva} />
       <div className="table-wrap">
         <table className="table">
           <thead>

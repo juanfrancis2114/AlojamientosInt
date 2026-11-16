@@ -1,4 +1,7 @@
 /* Bootstrap proporciona formularios, tablas, alertas y utilidades; la identidad visual se personaliza. */
+.address-map-field { min-width: 0; }
+.address-location-map { border-radius: 8px; isolation: isolate; }
+.leaflet-container img.leaflet-tile { max-width: none; max-height: none; }
 fieldset {
   border: 0;
   margin: 0;
@@ -99,6 +102,31 @@ a:hover {
 .gallery-thumbnails img { width: 100%; height: 80px; display: block; object-fit: cover; }
 .gallery-thumbnails span { position: absolute; right: 5px; bottom: 4px; background: #153e32d9; color: white; border-radius: 5px; padding: 2px 6px; font-size: 11px; }
 .gallery-caption { margin: 12px 0 5px; font-weight: 600; }
+.reception-heading { padding-bottom: 14px; border-bottom: 1px solid #d7dfd5; margin-bottom: 20px; }
+.stay-location-map { height: 250px; width: 100%; border-radius: 12px; z-index: 0; }
+.stay-mobile-booking { display: none; }
+@media(max-width:600px) { .stay-mobile-booking { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); width: calc(100% - 48px); max-width: 540px; display: flex; align-items: center; gap: 12px; justify-content: space-between; padding: 14px 8px; border: 1px solid #c8d5c3; border-radius: 12px; box-shadow: 0 4px 20px #173c3320; background: #fafbf7; z-index: 1; }.stay-mobile-booking .button { padding: 12px; font-size: 13px; } }
+.reception-summary { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; background: #edf3ea; padding: 20px; border-radius: 12px; }
+.reception-summary dt { color: #4f6359; font-size: 13px; font-weight: 500; }
+.reception-summary dd { margin: 5px 0 0; font-size: 16px; font-weight: 600; }
+#reception-form fieldset > label { display: grid; gap: 8px; margin: 20px 0; }
+#reception-form .reception-verification { display: flex; align-items: flex-start; gap: 12px; padding: 16px; background: #f0f4ed; border: 1px solid #c7d2c3; border-radius: 10px; }
+.reception-verification input[type=checkbox] { appearance: auto; flex: 0 0 22px; width: 22px; height: 22px; margin: 2px 0 0; }
+.checkout-charge { display: grid; grid-template-columns: 2fr 1fr 1fr auto; align-items: end; gap: 10px; padding: 14px 0; border-bottom: 1px solid #d7dfd5; }
+.checkout-charge label { display: grid; gap: 6px; font-size: 14px; }
+.checkout-charge button { min-height: 44px; }
+.reception-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 12px; }
+.reception-filters button { border: 1px solid #b9c8bb; background: #fff; color: #214d42; border-radius: 24px; padding: 10px 14px; font-size: 13px; min-height: 44px; }
+.reception-filters button[aria-pressed=true] { background: #214d42; color: #fff; }
+.reception-filters span { margin-left: 6px; font-weight: 700; }
+.erp-action-group { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.erp-actions button { border: 1px solid #d2ddcf; border-radius: 8px; background: #f4f7ef; padding: 8px 12px; min-height: 40px; margin: 0; white-space: nowrap; }
+.erp-table-tools { flex-wrap: wrap; background: #f5f7f1; border: 1px solid #d3ddce; border-radius: 12px; padding: 12px; }
+.erp-table-tools input { flex: 1 1 230px; max-width: none; }
+.erp-panel p.muted { font-size: 14px; }
+.erp-actions { max-width: 280px; white-space: normal; }
+button:disabled { cursor: not-allowed; opacity: .55; }
+@media(max-width:600px) { .reception-summary { grid-template-columns: 1fr; padding: 16px; }.checkout-charge { grid-template-columns: 1fr 1fr; }.checkout-charge label:first-child { grid-column: 1/-1; }.erp-action-group { justify-content: flex-start; } }
 .photo-credit { font-size: 12px; overflow-wrap: anywhere; }
 .gallery-edit-image { margin: 18px 0; padding: 16px; border: 1px solid #dce3d7; border-radius: 12px; }
 .gallery-edit-image legend { float: none; width: auto; font-size: 16px; font-weight: 600; }

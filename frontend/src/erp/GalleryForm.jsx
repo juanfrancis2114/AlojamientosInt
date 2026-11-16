@@ -15,7 +15,7 @@ export default function GalleryForm({ hotel }) {
   return <GalleryEditor hotel={hotel} initial={resource.data} />;
 }
 function GalleryEditor({ hotel, initial }) {
-  const { close, refresh, notify } = useBooking();
+  const { close, refresh, notify, integrated } = useBooking();
   const [images, setImages] = useState(initial);
   const move = (from, to) =>
     setImages((current) => {
@@ -26,16 +26,16 @@ function GalleryEditor({ hotel, initial }) {
   return (
     <>
       <p className="eyebrow dark">GALERÍA DEL ALOJAMIENTO</p>
-      <h2 className="modal-title">Cuatro imágenes · {hotel.nombre}</h2>
+      <h2 className="modal-title">Galeria · {hotel.nombre}</h2>
       <p className="muted">
-        La primera imagen será la portada. Usa cuatro URLs HTTPS distintas e incluye la autoría y
-        licencia de cada fotografía. Al cambiar su posición se cambia su orden público.
+        La primera imagen sera la portada. Usa URLs HTTPS distintas y fotografias con permiso de
+        uso. Al cambiar su posicion se cambia su orden publico.
       </p>
       <AsyncForm
         id="gallery-form"
         onSubmit={async (form) => {
           const data = new FormData(form);
-          const imagenes = [0, 1, 2, 3].map((i) =>
+          const imagenes = images.map((_, i) =>
             Object.fromEntries(
               ['url', 'descripcion', 'autor', 'licencia', 'fuente', 'licencia_url'].map((key) => [
                 key,
@@ -50,7 +50,7 @@ function GalleryEditor({ hotel, initial }) {
         }}
       >
         {images.map((photo, i) => (
-          <fieldset className="gallery-edit-image" key={photo.id}>
+          <fieldset className="gallery-edit-image" key={photo.id || photo.url || i}>
             <legend>
               Imagen {i + 1}
               {i === 0 ? ' · Portada' : ''}
@@ -59,7 +59,11 @@ function GalleryEditor({ hotel, initial }) {
               <button type="button" disabled={i === 0} onClick={() => move(i, i - 1)}>
                 Mover arriba
               </button>
-              <button type="button" disabled={i === 3} onClick={() => move(i, i + 1)}>
+              <button
+                type="button"
+                disabled={i === images.length - 1}
+                onClick={() => move(i, i + 1)}
+              >
                 Mover abajo
               </button>
             </div>
@@ -80,7 +84,7 @@ function GalleryEditor({ hotel, initial }) {
                     name={field.key + '_' + i}
                     type={field.type || 'text'}
                     maxLength={field.max}
-                    required={field.key !== 'autor'}
+                    required={integrated ? field.key === 'url' : field.key !== 'autor'}
                     defaultValue={photo[field.key]}
                   />
                 </label>
@@ -88,7 +92,21 @@ function GalleryEditor({ hotel, initial }) {
             </div>
           </fieldset>
         ))}
-        <button className="button primary">Guardar cuatro imágenes</button>
+        {integrated && images.length < 12 && (
+          <button
+            type="button"
+            className="button outline"
+            onClick={() =>
+              setImages((current) => [
+                ...current,
+                { id: crypto.randomUUID(), url: '', descripcion: '' },
+              ])
+            }
+          >
+            Añadir imagen
+          </button>
+        )}
+        <button className="button primary">Guardar imagenes</button>
       </AsyncForm>
     </>
   );

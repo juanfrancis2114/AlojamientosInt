@@ -1,0 +1,400 @@
+{
+  "source": "CUADERNO-AUDITORIA-RETO-2.md",
+  "output": "CUADERNO-AUDITORIA-RETO-2-POR-SEMANAS",
+  "date": "2026-11-15",
+  "folios": [
+    {
+      "newFolio": 1,
+      "originalFolio": 1,
+      "week": "base",
+      "title": "Propósito, alcance y compromiso no destructivo"
+    },
+    {
+      "newFolio": 2,
+      "originalFolio": 2,
+      "week": "base",
+      "title": "Fuentes, precedencia y diferencia entre aprender e implementar"
+    },
+    {
+      "newFolio": 3,
+      "originalFolio": 3,
+      "week": "base",
+      "title": "Responsabilidad humana frente a la inteligencia artificial"
+    },
+    {
+      "newFolio": 4,
+      "originalFolio": 4,
+      "week": "base",
+      "title": "Requisitos de negocio e invariantes del hotel"
+    },
+    {
+      "newFolio": 5,
+      "originalFolio": 5,
+      "week": "base",
+      "title": "Arquitectura de contexto: actores y sistemas externos"
+    },
+    {
+      "newFolio": 6,
+      "originalFolio": 9,
+      "week": "s7",
+      "title": "API base, NestJS y documentación"
+    },
+    {
+      "newFolio": 7,
+      "originalFolio": 10,
+      "week": "s7",
+      "title": "CRUD, recursos y errores HTTP"
+    },
+    {
+      "newFolio": 8,
+      "originalFolio": 11,
+      "week": "s7",
+      "title": "gRPC, Protobuf y límites de lo demostrado"
+    },
+    {
+      "newFolio": 9,
+      "originalFolio": 12,
+      "week": "s7",
+      "title": "GraphQL, resolvers y adaptación de datos"
+    },
+    {
+      "newFolio": 10,
+      "originalFolio": 15,
+      "week": "s7",
+      "title": "contratos explícitos y versionamiento"
+    },
+    {
+      "newFolio": 11,
+      "originalFolio": 16,
+      "week": "s7",
+      "title": "JSON Schema, AJV y validación en profundidad"
+    },
+    {
+      "newFolio": 12,
+      "originalFolio": 17,
+      "week": "s7",
+      "title": "Compatibilidad, Registry, Avro y Protobuf"
+    },
+    {
+      "newFolio": 13,
+      "originalFolio": 22,
+      "week": "s7",
+      "title": "Precios, cotización y excepción fiscal de Booking"
+    },
+    {
+      "newFolio": 14,
+      "originalFolio": 6,
+      "week": "s8",
+      "title": "Componentes y responsabilidades de los ocho servicios"
+    },
+    {
+      "newFolio": 15,
+      "originalFolio": 7,
+      "week": "s8",
+      "title": "Despliegue, contenedores y coste responsable"
+    },
+    {
+      "newFolio": 16,
+      "originalFolio": 8,
+      "week": "s8",
+      "title": "Modelo de datos y propiedad por servicio"
+    },
+    {
+      "newFolio": 17,
+      "originalFolio": 13,
+      "week": "s8",
+      "title": "SOA, SOAP, ESB y mensajería"
+    },
+    {
+      "newFolio": 18,
+      "originalFolio": 18,
+      "week": "s8",
+      "title": "Gateway, proxy, BFF y Aggregator"
+    },
+    {
+      "newFolio": 19,
+      "originalFolio": 19,
+      "week": "s8",
+      "title": "Kong, Apigee, Nginx y gobierno del API"
+    },
+    {
+      "newFolio": 20,
+      "originalFolio": 20,
+      "week": "s8",
+      "title": "Service Mesh, este-oeste y aislamiento real"
+    },
+    {
+      "newFolio": 21,
+      "originalFolio": 21,
+      "week": "s8",
+      "title": "Publicación, búsqueda e inventario por noche"
+    },
+    {
+      "newFolio": 22,
+      "originalFolio": 14,
+      "week": "s9",
+      "title": "Saga, compensación y consistencia eventual"
+    },
+    {
+      "newFolio": 23,
+      "originalFolio": 23,
+      "week": "s9",
+      "title": "Compra, idempotencia y concurrencia"
+    },
+    {
+      "newFolio": 24,
+      "originalFolio": 24,
+      "week": "s9",
+      "title": "Cancelación, referencias y reembolso estable"
+    },
+    {
+      "newFolio": 25,
+      "originalFolio": 25,
+      "week": "s9",
+      "title": "Huéspedes, identidad y prevención de duplicados"
+    },
+    {
+      "newFolio": 26,
+      "originalFolio": 31,
+      "week": "s9",
+      "title": "Frontend, detalle de reservas y mapa"
+    },
+    {
+      "newFolio": 27,
+      "originalFolio": 32,
+      "week": "s9",
+      "title": "pirámide de pruebas y cobertura"
+    },
+    {
+      "newFolio": 28,
+      "originalFolio": 33,
+      "week": "s9",
+      "title": "TDD, snapshots, mocks y mutación"
+    },
+    {
+      "newFolio": 29,
+      "originalFolio": 34,
+      "week": "s9",
+      "title": "Contract testing, Pact y consumidor/proveedor"
+    },
+    {
+      "newFolio": 30,
+      "originalFolio": 35,
+      "week": "s9",
+      "title": "CI/CD y gates antes del despliegue"
+    },
+    {
+      "newFolio": 31,
+      "originalFolio": 27,
+      "week": "s10",
+      "title": "Notificación a Booking y dependencia externa"
+    },
+    {
+      "newFolio": 32,
+      "originalFolio": 29,
+      "week": "s10",
+      "title": "Stock, outbox, ACK y reintentos"
+    },
+    {
+      "newFolio": 33,
+      "originalFolio": 30,
+      "week": "s10",
+      "title": "Migración regional y conservación de datos"
+    },
+    {
+      "newFolio": 34,
+      "originalFolio": 36,
+      "week": "s10",
+      "title": "logs, métricas, trazas y OpenTelemetry"
+    },
+    {
+      "newFolio": 35,
+      "originalFolio": 37,
+      "week": "s10",
+      "title": "Latencia, SLI, SLO y reconstrucción de incidentes"
+    },
+    {
+      "newFolio": 36,
+      "originalFolio": 26,
+      "week": "s11",
+      "title": "Check-in presencial y modo de pruebas"
+    },
+    {
+      "newFolio": 37,
+      "originalFolio": 28,
+      "week": "s11",
+      "title": "Check-out, limpieza e inventario operativo"
+    },
+    {
+      "newFolio": 38,
+      "originalFolio": 38,
+      "week": "s11",
+      "title": "OAuth2, JWT, scopes y autorización"
+    },
+    {
+      "newFolio": 39,
+      "originalFolio": 39,
+      "week": "s11",
+      "title": "TLS, criptografía, WAF, colas y OWASP"
+    },
+    {
+      "newFolio": 40,
+      "originalFolio": 40,
+      "week": "s11",
+      "title": "Dictamen, matriz de cierre y defensa personal"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "file": "contracts/canonical/rda2-v2.2.0/alojamientos-openapi-v2.yaml",
+      "sha256": "e9273fc5bc3b77edf6d70e31ac34221bbce7c826a5bc5798b20e9296a7d74bd6"
+    },
+    {
+      "file": ".github/workflows/ci.yml",
+      "sha256": "a05bc4053e8487a9fa0fa342cdf325828c0c78045f8143529e9415383f5aa439"
+    },
+    {
+      "file": "package.json",
+      "sha256": "6a35eece289a7ed48ae04cca2dfe6dc5d383365f01ff649782f78aae3d59da3c"
+    },
+    {
+      "file": "src/main.ts",
+      "sha256": "337fea8dcc888cbda499f4afba6feb182ac2664158fb5e84952b5608068382c1"
+    },
+    {
+      "file": "src/modules/alojamientos/canonical-contract.ts",
+      "sha256": "3a6e60fac3a7e63fb8a3c1575195d6cfa3f3de046d2987c415f18f4e4fc03cef"
+    },
+    {
+      "file": "src/modules/alojamientos/canonical-router.ts",
+      "sha256": "3c3e2e872043bd795449cf2d534f50f47a9a4dfddc2a89417177539d6ef180fc"
+    },
+    {
+      "file": "src/modules/alojamientos/azure-web.ts",
+      "sha256": "269b45d99babfe211c16379b3ec5915ab1f0844798229d3642d7974f1903fa15"
+    },
+    {
+      "file": "src/modules/alojamientos/jwt-auth.ts",
+      "sha256": "4fa9cfee2c471179780702889abca09ab9fb013822f982982067225b91961dbe"
+    },
+    {
+      "file": "microservices/runtime/main.cjs",
+      "sha256": "ba0386a20c7f54392a98664978c0aed3e4c0e11e2e926cb8f57a1f3c76cd3e95"
+    },
+    {
+      "file": "microservices/runtime/gateway.cjs",
+      "sha256": "9cf866ce89d01ee4ba72262e83d344acd3840df82217a787e3446d563aca7c5a"
+    },
+    {
+      "file": "microservices/runtime/shared.cjs",
+      "sha256": "8bd78ec199ff8778df43a9de5f210a1eb03180df27f2cea8cf54286ea01b6fd3"
+    },
+    {
+      "file": "microservices/runtime/ms_catalog.cjs",
+      "sha256": "ccc8fdd55b9ee2b3fee29b1d76e021739a7beed8187b90a2dc196d8cb7186327"
+    },
+    {
+      "file": "microservices/runtime/ms_rooms.cjs",
+      "sha256": "a90a241af642320dddad17e34e4b0b5c9d05af5bf1b33ff2b45d1c91d871ab53"
+    },
+    {
+      "file": "microservices/runtime/ms_inventory.cjs",
+      "sha256": "bd79060e2d27f3abaafc0e3185b80e1e745952793b9cd1bec1d836bf6c2b7405"
+    },
+    {
+      "file": "microservices/runtime/ms_orders.cjs",
+      "sha256": "55c8678fe1ac0a7e655486e5455f3706444cd89a569451902d9d3d71cfdc059f"
+    },
+    {
+      "file": "microservices/runtime/ms_pricing.cjs",
+      "sha256": "009c04776a0a22d72925eb4f67a1ed8875fcd3ef43e2631a404b25dcb1dde8a3"
+    },
+    {
+      "file": "microservices/runtime/ms_clients.cjs",
+      "sha256": "bf668cd1ed77fd01c95c2c152201b4c56a041c98ff3df3e24505ec143cfa7b48"
+    },
+    {
+      "file": "microservices/runtime/ms_reception.cjs",
+      "sha256": "566a496ce995b94da0b88c758aa1549d684df295448827e23323503a3b535663"
+    },
+    {
+      "file": "microservices/runtime/ms_housekeeping.cjs",
+      "sha256": "dff8b9be868deb01210aa8bccb79e0d420904793abf46a7f5ed2088168d5426f"
+    },
+    {
+      "file": "microservices/runtime/worker.cjs",
+      "sha256": "061ab9b157bb5d985f5c60cde36c4855b6cf67fa5b8bac721b247a007dc09ddf"
+    },
+    {
+      "file": "microservices/runtime/checkin-notifications.cjs",
+      "sha256": "001a3c6e05a2613a0f496f5b802bec2fd9d43b2670db961979c5aa8611f37f5e"
+    },
+    {
+      "file": "microservices/runtime/reception-time.cjs",
+      "sha256": "2ea14dd6b9881cb95351b54c7c04f184475e67caaf54ff2e50a4f6cf8b0f9a7e"
+    },
+    {
+      "file": "microservices/runtime/hotel-provisioning.cjs",
+      "sha256": "9b4cebb871bb834d9f2ad24940e5c685fe6533b33c9526416b93318c0ece1d9a"
+    },
+    {
+      "file": "microservices/runtime/geocoding.cjs",
+      "sha256": "8c52ef7d33c1bfb9bc4e8ae32affca6f3ed27f0fe8c2e1487e8672149bc6a60e"
+    },
+    {
+      "file": "test/microservices.cjs",
+      "sha256": "7a84f6a10e9f387a874549ea2422977810bad573a996ee7a6a51defa1627e88b"
+    },
+    {
+      "file": "test/canonical-integration.cjs",
+      "sha256": "d2d688bc3870d1bebc7407cc4cb68bf7c10edf11edf407ac6cca960933d01271"
+    },
+    {
+      "file": "test/pricing-channel.cjs",
+      "sha256": "7dbe2ca0c4e203ff9cb4c769d933d3b8fd5f06bff4919f6036150a6e8c359e13"
+    },
+    {
+      "file": "test/reception-time.cjs",
+      "sha256": "98325434ee48bd12fa79f7aad179cf4dd3d0e3966b01e599409156d6f7d75ab2"
+    },
+    {
+      "file": "test/containerapps.cjs",
+      "sha256": "024bfb43cef78bfffda5c7ce218cc89551fb891c6f94aa4d11feaf0543e60662"
+    },
+    {
+      "file": "test/gateway-health-cache.cjs",
+      "sha256": "42833637193f73fdbb3912ad4c52abf5111432a5023288c51e0096b164b9c382"
+    },
+    {
+      "file": "docs/datos-supabase.md",
+      "sha256": "b708ee6f8bb743f58b37e2f361a093de6a2a67baf5bf92bc23ec7d5d313301c7"
+    },
+    {
+      "file": "docs/precios-booking-base.md",
+      "sha256": "fcb788efa3fc668ecd3f7995b3d6d36b0b184cc6d235f15e394deb1e8d3c1f57"
+    },
+    {
+      "file": "docs/checkin-modo-pruebas.md",
+      "sha256": "3fdd4ba53e4adb1b9b2bc759a6068a9742d63d24e16da0da4436878217d0b236"
+    },
+    {
+      "file": "docs/migracion-containerapps-dockerhub.md",
+      "sha256": "105b744dec485bc90124402ea3b88629a94ee5f403c3a6b2b7949c25d9a189e6"
+    },
+    {
+      "file": "docs/comparacion-mejoras-integracion.md",
+      "sha256": "4540cc049d0424b6e384d2efebe4308fa5bd2105af1f74670265dfe7b88bb399"
+    },
+    {
+      "file": "docs/mapa-direcciones.md",
+      "sha256": "982f50a3ee923367e9d7f48ea7af054879de78ae217359b1728241ac2dbad0bf"
+    }
+  ],
+  "wordCount": 15168,
+  "notes": [
+    "Reorganizacion documental, sin nuevas ejecuciones de pruebas",
+    "Se conservan los cuarenta folios originales una sola vez",
+    "Fichas humanas agregadas como guias de revision",
+    "Aplicacion e infraestructura sin modificaciones"
+  ]
+}

@@ -17,6 +17,7 @@ const fs = require('fs');
     await client.query(fs.readFileSync('supabase/migrations/005_galerias.sql', 'utf8'));
     await client.query(fs.readFileSync('supabase/migrations/006_bloqueo_reservas.sql', 'utf8'));
     await client.query(fs.readFileSync('supabase/migrations/007_validacion_nombres.sql', 'utf8'));
+    await client.query(fs.readFileSync('supabase/migrations/008_integracion_canonica.sql', 'utf8'));
     console.log('Migraciones aplicadas: 28 tablas en español, ERP y galerías. Datos conservados.');
   } finally { await client.end(); }
 })().catch(e => { console.error('No se aplicó la migración:', e.message.replace(/postgres(?:ql)?:\/\/[^\s]+/g, '[URL oculta]')); process.exitCode = 1; });

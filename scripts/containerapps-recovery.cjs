@@ -1,0 +1,6 @@
+module.exports=async({config:c,save,az,jsonFile})=>{
+ await az(['provider','register','-n','Microsoft.Logic','--wait']);
+ const workflow={location:'brazilsouth',properties:{state:'Enabled',definition:{$schema:'https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#',contentVersion:'1.0.0.0',parameters:{nodeApiKey:{type:'SecureString'}},triggers:{RecoverySchedule:{type:'Recurrence',recurrence:{frequency:'Minute',interval:15}}},actions:{WakeDurableWorkers:{type:'Http',inputs:{method:'GET',uri:'https://'+c.containerApps.hosts.gateway+'/api/v2/alojamientos/health',headers:{'X-API-Key':"@parameters('nodeApiKey')"},retryPolicy:{type:'fixed',count:3,interval:'PT30S'}},runtimeConfiguration:{secureData:{properties:['inputs','outputs']}},runAfter:{}}},outputs:{}},parameters:{nodeApiKey:{value:c.apiKey}}}};
+ await az(['rest','--method','put','--url','https://management.azure.com/subscriptions/'+c.subscription+'/resourceGroups/'+c.group+'/providers/Microsoft.Logic/workflows/'+c.app+'-recovery?api-version=2019-05-01','--body',jsonFile('containerapps-recovery-workflow',workflow)]);
+ c.containerApps.recoveryMechanism='logicapp';save();console.log('Recuperacion programada cada 15 minutos en Logic Apps Consumption; el entorno Express no admite Jobs');
+};

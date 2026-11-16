@@ -1,0 +1,10 @@
+const {PGlite}=require('@electric-sql/pglite'),fs=require('fs'),assert=require('assert/strict');
+(async()=>{const p=new PGlite();try{await p.exec(fs.readFileSync('docs/rda2/sql/common.sql','utf8'));await p.exec(fs.readFileSync('docs/rda2/sql/ms_inventory.sql','utf8'));
+const rooms=[{hotel_id:'HTL-TEST-001',id:'1a38f93d-13ac-4e9b-8201-a6328dcbf0c7',type_code:'SUITE_DELUXE',version:1,active:true}];
+const source=fs.readFileSync('microservices/runtime/ms_inventory.cjs','utf8');const statements=[...source.matchAll(/await t\('([^']+)',\[([^\]]+)\]\);/g)].map(m=>m[1]);
+await p.query(statements.find(s=>s.startsWith('INSERT INTO room_projection')),[JSON.stringify(rooms)]);
+const params=['HTL-TEST-001','SUITE_DELUXE',['2026-11-12','2026-11-13']];
+await p.query(statements.find(s=>s.startsWith('INSERT INTO stock_nights')),params);
+await p.query(statements.find(s=>s.startsWith('SELECT 1 FROM stock_nights')),params);
+assert.equal((await p.query('SELECT count(*)::int AS n FROM stock_nights')).rows[0].n,2);assert.equal((await p.query('SELECT min(total_units) AS n FROM stock_nights')).rows[0].n,1);console.log('OK PostgreSQL batch projection and ordered nightly initialization');
+}finally{await p.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

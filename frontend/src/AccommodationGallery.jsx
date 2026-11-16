@@ -35,6 +35,8 @@ export default function AccommodationGallery({ hotel }) {
           src={photo.url}
           alt={photo.descripcion + ' · ' + hotel.nombre}
           decoding="async"
+          width="1000"
+          height="650"
         />
         {images.length > 1 && (
           <>
@@ -83,7 +85,7 @@ export default function AccommodationGallery({ hotel }) {
               aria-pressed={i === current}
               onClick={() => setIndex(i)}
             >
-              <img src={image.url} alt="" loading="lazy" decoding="async" />
+              <img src={image.url} alt="" width="220" height="140" loading="lazy" decoding="async" />
               <span>{i + 1}</span>
             </button>
           ))}

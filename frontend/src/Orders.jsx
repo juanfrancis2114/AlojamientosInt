@@ -5,6 +5,9 @@ export function OrderActions({ order }) {
   const { open } = useBooking();
   return (
     <div className="form-actions">
+      <button className="button outline" onClick={() => open({ kind: 'reservation-details', order })}>
+        Ver reserva
+      </button>
       <button className="button outline" onClick={() => open({ kind: 'invoice', order })}>
         Factura
       </button>
@@ -13,10 +16,12 @@ export function OrderActions({ order }) {
           <button className="button outline" onClick={() => open({ kind: 'modify', order })}>
             Modificar
           </button>
-          <button className="button danger" onClick={() => open({ kind: 'cancel', order })}>
-            Cancelar
-          </button>
         </>
+      )}
+      {(order._links?.cancel || order._links?.modify) && (
+        <button className="button danger" onClick={() => open({ kind: 'cancel', order })}>
+          Cancelar
+        </button>
       )}
     </div>
   );

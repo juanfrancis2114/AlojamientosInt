@@ -1,0 +1,5 @@
+FROM postgres:16-bookworm
+COPY docs/rda2/sql/common.sql docs/rda2/sql/ms_catalog.sql docs/rda2/sql/ms_rooms.sql docs/rda2/sql/ms_inventory.sql docs/rda2/sql/ms_orders.sql docs/rda2/sql/ms_reception.sql docs/rda2/sql/ms_pricing.sql docs/rda2/sql/ms_housekeeping.sql /opt/alojamientos/sql/
+COPY microservices/sql/runtime.sql /opt/alojamientos/sql/runtime.sql
+COPY docs/rda2/sql/ms_clients.sql microservices/sql/reception-checkin.sql /opt/alojamientos/sql/
+COPY microservices/docker/init-databases.sh /docker-entrypoint-initdb.d/01-alojamientos.sh

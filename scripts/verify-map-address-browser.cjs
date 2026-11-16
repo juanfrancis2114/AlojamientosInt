@@ -1,0 +1,25 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium,expect}=require('@playwright/test');
+const env=require('dotenv').parse(fs.readFileSync('.env'));
+(async()=>{const browser=await chromium.launch({channel:'chrome',headless:true});try{
+ const page=await browser.newPage();let saves=0;
+ page.on('request',r=>{if(/\/admin\/accommodations/.test(r.url())&&['POST','PATCH','DELETE'].includes(r.method()))saves++;});
+ await page.goto('https://booking-prototipo-alojamientos.vercel.app/login',{waitUntil:'networkidle',timeout:120000});
+ await page.locator('#login-form input[name=email]').fill(env.ADMIN_EMAIL);await page.locator('#login-form input[name=password]').fill(env.ADMIN_PASSWORD);await page.locator('#login-form button.button.primary').click();await page.waitForURL('**/admin',{timeout:120000});
+ await page.locator('[data-tab=properties]').click();await page.locator('[data-edit]').first().waitFor({timeout:120000});await page.locator('[data-edit]').first().click();
+ const address=page.locator('#hotel-form input[name=direccion]');
+ await address.fill('Plaza Grande');await page.locator('#hotel-form input[name=cityId]').fill('Quito');
+ await page.getByRole('button',{name:'Buscar dirección en el mapa',exact:true}).click();
+ const result=page.locator('#hotel-form ul button').first();await result.waitFor({timeout:45000});await result.click();
+ await expect(address).not.toHaveValue('Plaza Grande');
+ const map=page.locator('.address-location-map');await map.scrollIntoViewIfNeeded();
+ const reverse=page.waitForResponse(r=>r.url().endsWith('/admin/geocode')&&typeof r.request().postDataJSON()?.latitud==='number',{timeout:45000});
+ await map.click({position:{x:230,y:170}});
+ await expect(page.getByRole('button',{name:'Guardar alojamiento',exact:true})).toBeDisabled();
+ const response=await reverse,rows=await response.json();assert.equal(response.status(),200);assert.ok(rows[0]?.direccion);
+ await expect(address).toHaveValue(rows[0].direccion,{timeout:10000});
+ await expect(page.getByRole('button',{name:'Guardar alojamiento',exact:true})).toBeEnabled();
+ const lat=await page.locator('input[name=latitud]').inputValue();assert.ok(lat);
+ await address.fill('Dirección corregida manualmente');await expect(address).toHaveValue('Dirección corregida manualmente');
+ await page.screenshot({path:'artifacts/azure-microservices/map-address-autofill.png',fullPage:true});
+ assert.equal(saves,0);console.log(JSON.stringify({searchFillsAddress:true,mapClickFillsStreet:true,addressEditable:true,noHotelSaved:true}));
+ }finally{await browser.close();}})().catch(e=>{console.error(e.message);process.exitCode=1;});

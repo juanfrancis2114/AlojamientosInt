@@ -2,6 +2,8 @@ import EstanciasAdmin from './erp/EstanciasAdmin';
 import { useState } from 'react';
 import Dashboard from './erp/Dashboard';
 import Management from './erp/Management';
+import Integration from './erp/Integration';
+import { useBooking } from './context';
 const modules = [
   ['dashboard', 'Resumen ejecutivo', '◈'],
   ['properties', 'Alojamientos', '⌂'],
@@ -15,6 +17,24 @@ const modules = [
 ];
 export default function Admin() {
   const [tab, setTab] = useState('dashboard');
+  const { integrated } = useBooking();
+  const visibleModules = integrated
+    ? [
+        ['dashboard', 'Estado de integracion', '◈'],
+        ['properties', 'Alojamientos', '⌂'],
+        ['bookings', 'Reservas', '▣'],
+        ['reception', 'Recepcion / Check-in', '↪'],
+        ['inventory', 'Disponibilidad', '▦'],
+        ['rooms', 'Habitaciones y unidades', '▤'],
+        ['income', 'Importes e impuestos', '$'],
+        ['clients', 'Huespedes', '♙'],
+        ['cleaning', 'Limpieza', '✓'],
+        ['facturas', 'Comprobantes', '▤'],
+        ['resenas', 'Reseñas', '☆'],
+        ['usuarios', 'Usuarios', '♙'],
+        ['docs', 'Documentacion API', '↗'],
+      ]
+    : modules;
   return (
     <main id="admin-view" className="erp-shell">
       <aside className="erp-sidebar">
@@ -26,7 +46,7 @@ export default function Admin() {
         </h1>
         <p className="erp-sidebar-note">Administración de alojamientos</p>
         <nav aria-label="Módulos de administración">
-          {modules.map(([key, label, icon]) => (
+          {visibleModules.map(([key, label, icon]) => (
             <button
               key={key}
               data-tab={key}
@@ -46,7 +66,10 @@ export default function Admin() {
         </small>
       </aside>
       <section id="admin-content" className="erp-content">
-        {tab === 'dashboard' ? (
+        {integrated &&
+        ['dashboard', 'reception', 'inventory', 'rooms', 'income', 'clients', 'cleaning'].includes(tab) ? (
+          <Integration key={tab} tab={tab} />
+        ) : tab === 'dashboard' ? (
           <Dashboard />
         ) : tab === 'docs' ? (
           <div className="erp-panel">

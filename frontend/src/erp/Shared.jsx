@@ -2,6 +2,14 @@ import { useMemo, useState } from 'react';
 import { useBooking } from '../context';
 export const labels = {
   CONFIRMED: 'Confirmada',
+  CHECKED_IN: 'Hospedado',
+  CHECKED_OUT: 'Completada',
+  READY: 'Lista para recibir',
+  OCCUPIED: 'Ocupada',
+  DIRTY: 'En preparación',
+  CLEANING: 'En limpieza',
+  INSPECTING: 'En inspección',
+  OUT_OF_SERVICE: 'Fuera de servicio',
   CANCELLED: 'Cancelada',
   PENDING: 'Pendiente',
   PENDIENTE: 'Pendiente',
@@ -120,7 +128,7 @@ export function DataTable({
                 {columns.map((column) => (
                   <td key={column.key}>{column.render ? column.render(row) : row[column.key]}</td>
                 ))}
-                {renderActions && <td className="erp-actions">{renderActions(row)}</td>}
+                {renderActions && <td className="erp-actions"><div className="erp-action-group">{renderActions(row)}</div></td>}
               </tr>
             ))}
           </tbody>

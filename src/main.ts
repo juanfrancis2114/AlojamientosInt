@@ -13,6 +13,10 @@ import { apiContract } from './modules/alojamientos/contract';
 import { static as serveStatic } from 'express';
 import { join } from 'path';
 import { allowedOrigins } from './common/origins';
+import {CanonicalService} from './modules/alojamientos/canonical.service';
+import {canonicalRouter} from './modules/alojamientos/canonical-router';
+import {azureWebRouter} from './modules/alojamientos/azure-web';
+import {AlojamientosService} from './modules/alojamientos/alojamientos.service';
 
 @Catch()
 class ProblemFilter implements ExceptionFilter {
@@ -44,8 +48,8 @@ async function bootstrap() {
     origin: (origin, callback) => callback(null, !origin || origins.has(origin)),
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'Idempotency-Key', 'X-Device-Fingerprint'],
-    exposedHeaders: ['Location'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'Idempotency-Key', 'X-Device-Fingerprint','X-API-Key','X-Correlation-ID'],
+    exposedHeaders: ['Location','X-Correlation-ID','Idempotent-Replayed','ETag'],
     maxAge: 600,
   });
   app.useGlobalPipes(
@@ -86,6 +90,8 @@ async function bootstrap() {
     }
     next();
   });
+  app.use('/api/v2/web',azureWebRouter(app.get(AlojamientosService)));
+  app.use('/api/v2',canonicalRouter(app.get(CanonicalService)));
   app.use(serveStatic(join(process.cwd(), 'public')));
   const config = new DocumentBuilder()
     .setTitle(apiContract.info.title)
@@ -164,6 +170,6 @@ async function bootstrap() {
   expressApp.get(['/reservas', '/login', '/perfil'], (_req: any, res: any) =>
     res.sendFile(join(process.cwd(), 'public/index.html')),
   );
-  await app.listen(Number(process.env.PORT) || 3000, '0.0.0.0');
+  await app.listen(Number(process.env.PORT) || (process.env.WEBSITE_SITE_NAME ? 8080 : 3000), '0.0.0.0');
 }
 bootstrap();

@@ -17,7 +17,7 @@ export function initialDates(today = new Date()) {
   date.setUTCDate(date.getUTCDate() + 2);
   return { checkin, checkout: date.toISOString().slice(0, 10) };
 }
-export function hotelPayload(form) {
+export function hotelPayload(form, integrated = false) {
   const data = new FormData(form);
   const payload = Object.fromEntries(data);
   for (const key of [
@@ -27,9 +27,19 @@ export function hotelPayload(form) {
     'capacidadAdultos',
     'capacidadNinos',
   ])
-    payload[key] = Number(payload[key]);
+    if (!(integrated && ['cityId', 'precioPorNoche'].includes(key)))
+      payload[key] = Number(payload[key]);
+  if (integrated) payload.precioPorNoche = Number(payload.precioPorNoche).toFixed(2);
   payload.published = data.has('published');
   payload.tienePiscina = data.has('tienePiscina');
+  if (integrated) {
+      if (data.get('latitud') && data.get('longitud')) payload.coordenadasGps = {latitud:Number(data.get('latitud')),longitud:Number(data.get('longitud'))};
+      delete payload.latitud;
+      delete payload.longitud;
+    payload.amenidades = data.getAll('amenidades');
+    delete payload.published;
+    delete payload.tienePiscina;
+  }
   return payload;
 }
 export const guests = (search) => ({
@@ -43,5 +53,5 @@ export const searchInput = (search) => ({
   checkout: search.checkout,
   guests: guests(search),
   currency: 'USD',
-  ...(search.city ? { city: Number(search.city) } : {}),
+  ...(search.city ? { city: /^\d+$/.test(search.city) ? Number(search.city) : search.city } : {}),
 });

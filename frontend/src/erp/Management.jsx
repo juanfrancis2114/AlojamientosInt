@@ -17,7 +17,7 @@ const titles = {
   audit: 'Actividad',
 };
 export default function Management({ tab }) {
-  const { open, refresh, user } = useBooking();
+  const { open, refresh, user, integrated } = useBooking();
   const [edit, setEdit] = useState(null);
   const [remove, setRemove] = useState(null);
   const endpoint =
@@ -59,6 +59,9 @@ export default function Management({ tab }) {
       : tab === 'bookings'
         ? [
             { key: 'locator', label: 'Localizador' },
+            { key: 'alojamiento', label: 'Alojamiento', render: (o) => o.accommodation_details?.nombre },
+            { key: 'habitaciones', label: 'Habitaciones', render: (o) => o.guests?.number_of_rooms },
+            { key: 'huespedes', label: 'Huéspedes', render: (o) => `${o.guests?.number_of_adults ?? 0} adultos · ${o.guests?.number_of_children ?? o.guests?.children?.length ?? 0} niños` },
             { key: 'cliente', label: 'Cliente', render: (o) => o.customer_details.email },
             {
               key: 'fechas',
@@ -130,6 +133,7 @@ export default function Management({ tab }) {
                 </button>
                 <ActionButton
                   className=""
+                  disabled={integrated}
                   onClick={async () => {
                     await api('admin/accommodations/' + h.id, { published: !h.published }, 'PATCH');
                     refresh();
@@ -137,7 +141,7 @@ export default function Management({ tab }) {
                 >
                   {h.published ? 'Despublicar' : 'Publicar'}
                 </ActionButton>
-                <button data-delete={h.id} onClick={() => open({ kind: 'delete', hotel: h })}>
+                <button disabled={integrated} data-delete={h.id} onClick={() => open({ kind: 'delete', hotel: h })}>
                   Eliminar
                 </button>
               </>

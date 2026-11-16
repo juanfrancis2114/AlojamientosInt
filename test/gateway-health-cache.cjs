@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'),express=require('express'),{setTimeout:delay}=require('node:timers/promises');
+process.env.HEALTH_CACHE_MS='500';
+const shared=require('../microservices/runtime/shared.cjs');let failed=false,calls=0;
+shared.rpc=async(service,action)=>{calls++;if(action==='deliveries')return [];if(failed&&service==='ms_pricing')throw new shared.Problem(503,'PROVIDER_DISABLED','Dependency down');return {status:'UP',service};};
+const app=express();app.use('/api/v2',require('../microservices/runtime/gateway.cjs')());
+const server=app.listen(0,'127.0.0.1');
+(async()=>{await new Promise(r=>server.once('listening',r));await delay(30);const url='http://127.0.0.1:'+server.address().port+'/api/v2/alojamientos/health';
+let response=await fetch(url);assert.equal(response.status,200);const before=calls;
+await Promise.all(Array.from({length:5},()=>fetch(url)));assert.equal(calls,before);console.log('OK Health requests reuse a fresh dependency snapshot');
+failed=true;await delay(600);response=await fetch(url);assert.equal(response.status,503);console.log('OK A failed dependency changes the snapshot to DOWN');
+failed=false;await delay(600);response=await fetch(url);assert.equal(response.status,200);console.log('OK Health recovers only after dependencies respond again');
+})().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>{server.closeAllConnections();server.close();});

@@ -1,0 +1,8 @@
+{
+  "canonicalVersion": "2.2.0",
+  "status": "Paso 0: diseño, sin implementar",
+  "sha256": {
+    "alojamientos-openapi-v2.yaml": "e9273fc5bc3b77edf6d70e31ac34221bbce7c826a5bc5798b20e9296a7d74bd6",
+    "inventory.proto": "e5a3661bd8897ab13a6368ac962b3ed8f253049951993d4d857ca95210434f31"
+  }
+}

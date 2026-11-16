@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
@@ -7,7 +7,8 @@ import { BookingContext } from '../../frontend/src/context';
 import ProtectedRoute from '../../frontend/src/ProtectedRoute';
 import { ActionButton, AsyncForm } from '../../frontend/src/components';
 import Login from '../../frontend/src/Login';
-import { api } from '../../frontend/src/api';
+let api;
+beforeEach(async () => { vi.resetModules(); ({ api } = await import('../../frontend/src/api')); });
 import { initialDates, hotelPayload } from '../../frontend/src/utils';
 const context = {
   user: null,
@@ -125,7 +126,7 @@ describe('Formularios y XSS', () => {
 });
 describe('Fetch y transformación del CRUD', () => {
   it('envía credenciales y mantiene el código HTTP de autorización', async () => {
-    const fetchMock = vi.fn(async () => ({
+    const fetchMock = vi.fn(async (url) => url.endsWith('/config') ? { ok: true, json: async () => ({ mode: 'legacy' }) } : ({
       ok: false,
       status: 403,
       json: async () => ({ detail: 'Acceso exclusivo' }),
@@ -138,22 +139,22 @@ describe('Fetch y transformación del CRUD', () => {
     expect(fetchMock.mock.calls[0][1].credentials).toBe('same-origin');
   });
   it('agrupa GET simultáneos sin cachear respuestas futuras', async () => {
-    const fetchMock = vi.fn(async () => ({
+    const fetchMock = vi.fn(async (url) => url.endsWith('/config') ? { ok: true, json: async () => ({ mode: 'legacy' }) } : ({
       ok: true,
       status: 200,
       json: async () => ({ data: [1] }),
     }));
     vi.stubGlobal('fetch', fetchMock);
     await Promise.all([api('catalog'), api('catalog')]);
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls.filter(([url]) => url.endsWith('/catalog'))).toHaveLength(1);
     await api('catalog');
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock.mock.calls.filter(([url]) => url.endsWith('/catalog'))).toHaveLength(2);
   });
   it('acepta DELETE 204 sin intentar leer JSON', async () => {
     const json = vi.fn();
     vi.stubGlobal(
       'fetch',
-      vi.fn(async () => ({ status: 204, json })),
+      vi.fn(async (url) => url.endsWith('/config') ? { ok: true, json: async () => ({ mode: 'legacy' }) } : ({ status: 204, json })),
     );
     expect(await api('admin/accommodations/1', undefined, 'DELETE')).toBeNull();
     expect(json).not.toHaveBeenCalled();
@@ -176,5 +177,12 @@ describe('Fetch y transformación del CRUD', () => {
       checkin: '2026-02-04',
       checkout: '2026-02-06',
     });
+  });
+  it('envia todos los servicios seleccionados del alojamiento integrado y permite vaciarlos', () => {
+    const form=document.createElement('form');
+    form.innerHTML='<input name="precioPorNoche" value="80.00"><input type="checkbox" name="amenidades" value="Piscina" checked><input type="checkbox" name="amenidades" value="WiFi" checked>';
+    expect(hotelPayload(form,true).amenidades).toEqual(['Piscina','WiFi']);
+    form.querySelectorAll('input[type=checkbox]').forEach(input=>{input.checked=false;});
+    expect(hotelPayload(form,true).amenidades).toEqual([]);
   });
 });

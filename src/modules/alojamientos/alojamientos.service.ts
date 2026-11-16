@@ -48,6 +48,8 @@ const canonical = (value: any): string =>
   );
 @Injectable()
 export class AlojamientosService implements OnModuleInit {
+  canonicalOverlap?: (em:EntityManager,hotelId:number,start:string,end:string)=>Promise<boolean>;
+  canonicalStock?: (em:EntityManager,h:any,days:string[],reason:string)=>Promise<void>;
   constructor(
     public database: Database,
     private readonly jwt: JwtAuth,
@@ -86,6 +88,7 @@ export class AlojamientosService implements OnModuleInit {
     });
     if (
       rows.some((o) => o.id !== exclude && o.checkin < input.checkout && o.checkout > input.checkin)
+      || await this.canonicalOverlap?.(em,hotelId,input.checkin,input.checkout)
     )
       throw new ConflictException(
         'Este alojamiento ya está reservado en esas fechas. Elige otras fechas',
@@ -509,6 +512,7 @@ export class AlojamientosService implements OnModuleInit {
         return existing.response;
       }
       let o: any;
+      let oldRange: any;
       if (action === 'create') {
         const q = await em.findOneBy<any>('quotes', { id: b.order_preview_id, ownerId: user.id });
         if (!q || q.expiresAt < now())
@@ -555,6 +559,7 @@ export class AlojamientosService implements OnModuleInit {
         });
       } else {
         o = await this.ownOrder(em, id, user);
+        oldRange={checkin:o.checkin,checkout:o.checkout};
         if (o.status !== 'CONFIRMED') throw new ConflictException('La reserva ya está cancelada');
         if (o.checkin <= calendarDay()) throw new ConflictException('La estancia ya comenzó');
         if (action === 'cancel') o.status = 'CANCELLED';
@@ -586,6 +591,7 @@ export class AlojamientosService implements OnModuleInit {
         o.id,
         result,
       );
+      if(this.canonicalStock){const days=new Set<string>();for(const range of [o,oldRange].filter(Boolean))for(let time=Date.parse(range.checkin);time<Date.parse(range.checkout);time+=86400000)days.add(new Date(time).toISOString().slice(0,10));await this.canonicalStock(em,await this.hotel(em,o.accommodationId),[...days].sort(),action==='cancel'?'ORDER_CANCELLED':action==='modify'?'ORDER_MODIFIED':'ORDER_CREATED');}
       await em.save<any, any>('idempotency_keys', {
         id: key,
         ownerId: user.id,

@@ -32,6 +32,13 @@ const fs = require('node:fs');
   await assert.rejects(pg.query('SELECT * FROM usuarios'));
   for (const table of ['perfiles_usuario','calendario_tarifas','facturas','detalles_factura','resenas_estancia','imagenes_alojamiento']) await assert.rejects(pg.query('SELECT * FROM '+table));
   await pg.exec('RESET ROLE;');
+  await pg.exec(fs.readFileSync('supabase/migrations/008_integracion_canonica.sql','utf8'));
+  await pg.exec(fs.readFileSync('supabase/migrations/008_integracion_canonica.sql','utf8'));
+  const canonicalTables=await pg.query("SELECT tablename,rowsecurity FROM pg_tables WHERE schemaname='public' AND tablename='integracion_canonica'");
+  assert.equal(canonicalTables.rows.length,1);assert.equal(canonicalTables.rows[0].rowsecurity,true);
+  await pg.exec("INSERT INTO integracion_canonica(id,kind,data) VALUES('test','order','{}')");
+  await pg.exec('SET ROLE anon;');await assert.rejects(pg.query('SELECT * FROM integracion_canonica'));await pg.exec('RESET ROLE;');
+  console.log('Migración 008: tabla canónica aditiva, reejecutable y sin acceso anónimo.');
   console.log('PostgreSQL: 28 tablas, RLS, claves foráneas, restricciones y permisos verificados en PGlite.');
   } finally { await pg.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

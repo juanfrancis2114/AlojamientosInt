@@ -16,6 +16,7 @@ const json = { type: 'simple-json' };
 const rel = (table: string, column: string) => ({ type: 'many-to-one', target: table, joinColumn: { name: nombresColumnas[column] || column }, onDelete: 'RESTRICT' });
 const schema = (name: string, columns: any, relations: any = {},uniques:any[]=[]) => new EntitySchema<any>({ name, tableName: nombresTablas[name] || name, columns: Object.fromEntries(Object.entries(columns).map(([key, value]) => [key, { ...(value as any), name: nombresColumnas[key] || key }])), relations,uniques });
 export const tables = [
+  new EntitySchema<any>({name:'canonical_records',tableName:'integracion_canonica',columns:{id:{type:String,primary:true},kind:{type:String},data:{type:'simple-json'}}}),
   schema('imagenes_alojamiento',{id:uuid,alojamiento_id:num,orden:num,url:text,descripcion:text,autor:text,licencia:text,fuente:text,licencia_url:text,fecha_creacion:text},{alojamiento:rel('accommodations','alojamiento_id')},[{columns:['alojamiento_id','orden']},{columns:['alojamiento_id','url']}]),
   schema('users', { id: uuid, email: { ...text, unique: true }, name: text, passwordHash: text, role: text, createdAt: text, activo: { type: Boolean, default: true } }),
   schema('sessions', { id: uuid, userId: text, expiresAt: text }, { user: rel('users', 'userId') }),

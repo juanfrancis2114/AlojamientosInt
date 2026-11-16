@@ -1,0 +1,208 @@
+{
+  "folios": 40,
+  "layout": [
+    {
+      "id": "folio-1",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-2",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-3",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-4",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-5",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-6",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-7",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-8",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-9",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-10",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-11",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-12",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-13",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-14",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-15",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-16",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-17",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-18",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-19",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-20",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-21",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-22",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-23",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-24",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-25",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-26",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-27",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-28",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-29",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-30",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-31",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-32",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-33",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-34",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-35",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-36",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-37",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-38",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-39",
+      "height": 1123,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "folio-40",
+      "height": 1123,
+      "horizontalOverflow": false
+    }
+  ],
+  "sourceHashesUnchanged": true,
+  "originalDocumentsPreserved": true,
+  "review": "Control de estructura y maquetacion; no se ejecutaron pruebas de negocio"
+}

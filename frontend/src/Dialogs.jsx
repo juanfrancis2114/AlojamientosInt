@@ -1,5 +1,5 @@
 import { Invoice, ReviewForm } from './StayDialogs';
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from './api';
 import { useBooking } from './context';
@@ -8,9 +8,11 @@ import Login from './Login';
 import { hotelPayload, money, searchInput } from './utils';
 import AccommodationGallery from './AccommodationGallery';
 import GalleryForm from './erp/GalleryForm';
+const StayMap = lazy(() => import('./StayMap'));
+const AddressMap = lazy(() => import('./AddressMap'));
 
 function HotelDetails({ hotel: initialHotel }) {
-  const { search, user, open } = useBooking();
+  const { search, user, open, integrated } = useBooking();
   const [hotel, setHotel] = useState(initialHotel);
   const [availability, setAvailability] = useState(null);
   const [error, setError] = useState('');
@@ -41,6 +43,10 @@ function HotelDetails({ hotel: initialHotel }) {
       </p>
       <h2 className="modal-title">{hotel.nombre}</h2>
       <p className="muted">{hotel.direccion}</p>
+      <p className="notice">
+        Hasta {hotel.capacidadAdultos} adultos por habitación · Entrada desde las 14:00 · Salida
+        hasta las 11:00 · Hora de Ecuador
+      </p>
       <p>{hotel.descripcion}</p>
       <div className="chips">
         {hotel.facilities.map((facility) => (
@@ -74,7 +80,8 @@ function HotelDetails({ hotel: initialHotel }) {
                 <strong>{money(availability.products[0].total_price)} total</strong> ·{' '}
                 {availability.products[0].nights} noche(s)
                 <br />
-                {availability.products[0].cancellation} · Producto válido por 15 minutos.
+                {availability.products[0].cancellation} · Producto valido por {integrated ? 30 : 15}{' '}
+                minutos.
               </div>
               {user?.role !== 'admin' ? (
                 <ActionButton
@@ -113,6 +120,9 @@ function HotelDetails({ hotel: initialHotel }) {
           {error}
         </p>
       )}
+      <Suspense fallback={<p role="status">Cargando ubicación…</p>}>
+        <StayMap hotel={hotel} />
+      </Suspense>
       <h3 className="mt-4">Opiniones de huéspedes</h3>
       {hotel.reviews?.length ? (
         hotel.reviews.map((review) => (
@@ -130,11 +140,34 @@ function HotelDetails({ hotel: initialHotel }) {
       ) : (
         <p className="muted">Este alojamiento aún no tiene reseñas.</p>
       )}
+      {user?.role !== 'admin' && (
+        <div className="stay-mobile-booking">
+          <span>
+            Desde <strong>{money(hotel.precioPorNoche)}</strong> / noche
+          </span>
+          <button
+            type="button"
+            className="button primary"
+            onClick={() => {
+              const button = document.getElementById('availability');
+              button?.scrollIntoView({
+                block: 'center',
+                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                  ? 'instant'
+                  : 'smooth',
+              });
+              button?.focus({ preventScroll: true });
+            }}
+          >
+            Ver disponibilidad
+          </button>
+        </div>
+      )}
     </>
   );
 }
 function Checkout({ hotel, quote }) {
-  const { user, open, refresh } = useBooking();
+  const { user, open, refresh, integrated } = useBooking();
   const key = useRef(crypto.randomUUID());
   return (
     <>
@@ -172,7 +205,7 @@ function Checkout({ hotel, quote }) {
               className="form-control"
               name="first_name"
               required
-              maxLength="100"
+              maxLength="60"
               autoComplete="given-name"
             />
           </label>
@@ -182,7 +215,7 @@ function Checkout({ hotel, quote }) {
               className="form-control"
               name="last_name"
               required
-              maxLength="100"
+              maxLength="59"
               autoComplete="family-name"
             />
           </label>
@@ -193,14 +226,48 @@ function Checkout({ hotel, quote }) {
               name="email"
               type="email"
               defaultValue={user.email}
+              readOnly={integrated}
               required
               autoComplete="email"
             />
           </label>
+          {integrated && (
+            <>
+              <label>
+                Tipo de documento
+                <select className="form-select" name="tipoDocumento" required>
+                  <option value="CEDULA">Cedula ecuatoriana</option>
+                  <option value="RUC">RUC</option>
+                  <option value="PASAPORTE">Pasaporte</option>
+                </select>
+              </label>
+              <label>
+                Identificacion
+                <input
+                  className="form-control"
+                  name="identificacion"
+                  required
+                  minLength="5"
+                  maxLength="20"
+                />
+              </label>
+              <label>
+                Telefono
+                <input
+                  className="form-control"
+                  name="telefono"
+                  type="tel"
+                  required
+                  minLength="7"
+                  maxLength="20"
+                />
+              </label>
+            </>
+          )}
         </div>
         <label className="muted">
           <input className="form-check-input" type="checkbox" required /> Acepto la cancelación
-          gratuita antes del check-in y entiendo que esta reserva es de demostración.
+          segun la politica indicada y entiendo que esta reserva es de demostracion.
         </label>
         <div className="form-actions">
           <button className="button primary">Confirmar reserva · {money(quote.total_price)}</button>
@@ -210,17 +277,22 @@ function Checkout({ hotel, quote }) {
   );
 }
 function HotelForm({ hotel = {} }) {
-  const { cities, close, notify, refresh } = useBooking();
+  const { cities, close, notify, refresh, integrated } = useBooking();
+  const requestKey = useRef(crypto.randomUUID());
+  const [address, setAddress] = useState(hotel.direccion || '');
+  const [resolvingAddress, setResolvingAddress] = useState(false);
   return (
     <>
       <h2 className="modal-title">{hotel.id ? 'Editar alojamiento' : 'Publica un nuevo lugar'}</h2>
       <AsyncForm
         id="hotel-form"
         onSubmit={async (form) => {
+          if (resolvingAddress) throw new Error('Espera a que termine la consulta de dirección');
           await api(
             'admin/accommodations' + (hotel.id ? '/' + hotel.id : ''),
-            hotelPayload(form),
+            hotelPayload(form, integrated),
             hotel.id ? 'PATCH' : 'POST',
+            { 'Idempotency-Key': requestKey.current },
           );
           close();
           refresh();
@@ -235,19 +307,38 @@ function HotelForm({ hotel = {} }) {
               name="nombre"
               required
               minLength="3"
-              maxLength="255"
+              maxLength="150"
               defaultValue={hotel.nombre || ''}
             />
           </label>
           <label>
             Destino
-            <select className="form-select" name="cityId" defaultValue={hotel.cityId || 1}>
-              {cities.map((city) => (
-                <option value={city.id} key={city.id}>
-                  {city.name}
-                </option>
-              ))}
-            </select>
+            {integrated ? (
+              <>
+                <input
+                  className="form-control"
+                  name="cityId"
+                  list="hotel-cities"
+                  defaultValue={hotel.cityId || ''}
+                  required
+                  minLength="2"
+                  maxLength="80"
+                />
+                <datalist id="hotel-cities">
+                  {cities.map((city) => (
+                    <option key={city.id} value={city.name} />
+                  ))}
+                </datalist>
+              </>
+            ) : (
+              <select className="form-select" name="cityId" defaultValue={hotel.cityId || 1}>
+                {cities.map((city) => (
+                  <option value={city.id} key={city.id}>
+                    {city.name}
+                  </option>
+                ))}
+              </select>
+            )}
           </label>
           <label>
             Tipo
@@ -258,6 +349,7 @@ function HotelForm({ hotel = {} }) {
               minLength="3"
               maxLength="100"
               defaultValue={hotel.tipo || 'Hotel boutique'}
+              readOnly={integrated}
             />
           </label>
           <label className="wide">
@@ -267,10 +359,12 @@ function HotelForm({ hotel = {} }) {
               name="direccion"
               required
               minLength="3"
-              maxLength="255"
-              defaultValue={hotel.direccion || ''}
+              maxLength="200"
+              value={address}
+              onChange={(event) => setAddress(event.target.value)}
             />
           </label>
+          {integrated && <Suspense fallback={<p>Cargando mapa…</p>}><AddressMap initial={hotel.coordenadasGps} onAddress={setAddress} onBusy={setResolvingAddress}/></Suspense>}
           <label className="wide">
             Descripción
             <textarea
@@ -278,7 +372,7 @@ function HotelForm({ hotel = {} }) {
               name="descripcion"
               required
               minLength="3"
-              maxLength="3000"
+              maxLength="2000"
               defaultValue={hotel.descripcion || ''}
             />
           </label>
@@ -304,16 +398,30 @@ function HotelForm({ hotel = {} }) {
               '100000',
               '0.01',
             ],
-            ['habitaciones', 'Habitaciones disponibles', hotel.habitaciones ?? 5, '1', '100', '1'],
+            [
+              'habitaciones',
+              integrated ? 'Habitaciones totales' : 'Habitaciones disponibles',
+              hotel.habitaciones ?? 5,
+              '1',
+              integrated ? '50' : '100',
+              '1',
+            ],
             [
               'capacidadAdultos',
               'Adultos por habitación',
               hotel.capacidadAdultos ?? 2,
               '1',
-              '100',
+              integrated ? '20' : '100',
               '1',
             ],
-            ['capacidadNinos', 'Niños por habitación', hotel.capacidadNinos ?? 1, '0', '100', '1'],
+            [
+              'capacidadNinos',
+              'Niños por habitación',
+              hotel.capacidadNinos ?? 1,
+              '0',
+              integrated ? '10' : '100',
+              '1',
+            ],
           ].map(([name, label, value, min, max, step]) => (
             <label key={name}>
               {label}
@@ -326,29 +434,72 @@ function HotelForm({ hotel = {} }) {
                 step={step}
                 required
                 defaultValue={value}
+                readOnly={
+                  integrated && !!hotel.id && !['precioPorNoche', 'habitaciones'].includes(name)
+                }
               />
             </label>
           ))}
-          <label>
-            <input
-              name="tienePiscina"
-              className="form-check-input"
-              type="checkbox"
-              defaultChecked={hotel.tienePiscina}
-            />{' '}
-            Tiene piscina
-          </label>
-          <label>
-            <input
-              name="published"
-              className="form-check-input"
-              type="checkbox"
-              defaultChecked={hotel.published !== false}
-            />{' '}
-            Publicado en marketplace
-          </label>
+          {!integrated && (
+            <label>
+              <input
+                name="tienePiscina"
+                className="form-check-input"
+                type="checkbox"
+                defaultChecked={hotel.tienePiscina}
+              />{' '}
+              Tiene piscina
+            </label>
+          )}
+          {integrated && (
+            <fieldset className="wide">
+              <legend>Servicios del alojamiento</legend>
+              <div className="form-grid">
+                {[
+                  ...new Set([
+                    'WiFi',
+                    'Piscina',
+                    'Desayuno',
+                    'Estacionamiento',
+                    'Aire acondicionado',
+                    'Accesibilidad',
+                    ...(hotel.facilities || []),
+                  ]),
+                ].map((service) => (
+                  <label key={service}>
+                    <input
+                      type="checkbox"
+                      className="form-check-input"
+                      name="amenidades"
+                      value={service}
+                      defaultChecked={(hotel.facilities || []).includes(service)}
+                    />{' '}
+                    {service}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
+          {!integrated && (
+            <label>
+              <input
+                name="published"
+                className="form-check-input"
+                type="checkbox"
+                defaultChecked={hotel.published !== false}
+              />{' '}
+              Publicado en marketplace
+            </label>
+          )}
         </div>
-        <button className="button primary">Guardar alojamiento</button>
+        {integrated && (
+          <p className="muted">
+            Puedes ajustar el total de habitaciones. El cupo libre se calcula por fecha; no se
+            retiran habitaciones reservadas, ocupadas o pendientes de preparación. La ocupación de
+            adultos y niños por habitación se conserva.
+          </p>
+        )}
+        <button className="button primary" disabled={resolvingAddress}>Guardar alojamiento</button>
       </AsyncForm>
     </>
   );
@@ -440,6 +591,9 @@ export default function Dialogs() {
   if (!modal) return null;
   let content;
   switch (modal.kind) {
+    case 'reservation-details':
+      content = <Invoice order={modal.order} detailOnly />;
+      break;
     case 'invoice':
       content = <Invoice order={modal.order} />;
       break;
@@ -492,7 +646,9 @@ export default function Dialogs() {
           <h2 className="modal-title">Reserva confirmada.</h2>
           <div className="notice">
             <span>Código de reserva</span>
-            <strong id="reservation-code" className="d-block fs-3">{modal.order.locator}</strong>
+            <strong id="reservation-code" className="d-block fs-3">
+              {modal.order.locator}
+            </strong>
             <br />
             {modal.hotel.nombre}
             <br />

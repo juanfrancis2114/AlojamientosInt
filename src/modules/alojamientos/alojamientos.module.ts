@@ -8,5 +8,6 @@ import { Database } from './database';
 import { JwtAuth } from './jwt-auth';
 import { ErpController } from './erp.controller';
 import { ErpService } from './erp.service';
-@Module({ controllers: [AlojamientosController, ErpController, EstanciasController,GalleryController], providers: [Database, JwtAuth, AlojamientosService, ErpService, EstanciasService] })
+import { CanonicalService } from './canonical.service';
+@Module({ controllers: [AlojamientosController, ErpController, EstanciasController,GalleryController], providers: [Database, JwtAuth, AlojamientosService, ErpService, EstanciasService,CanonicalService] })
 export class AlojamientosModule {}

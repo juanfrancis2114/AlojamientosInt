@@ -1,0 +1,337 @@
+# Siete procesos independientes, siete bases y un gateway. No publica puertos internos.
+name: kawsay-microservices
+services:
+  postgres:
+    platform: linux/amd64
+    image: ${DOCKERHUB_NAMESPACE:-kawsay-local}/alojamientos-postgres:${IMAGE_TAG:-2.2.0}
+    build:
+      context: .
+      dockerfile: microservices/Dockerfile.postgres
+    environment:
+      POSTGRES_USER: provisioner
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Falta secreto}
+      CATALOG_DB_PASSWORD: ${CATALOG_DB_PASSWORD:?Falta secreto}
+      ROOMS_DB_PASSWORD: ${ROOMS_DB_PASSWORD:?Falta secreto}
+      INVENTORY_DB_PASSWORD: ${INVENTORY_DB_PASSWORD:?Falta secreto}
+      ORDERS_DB_PASSWORD: ${ORDERS_DB_PASSWORD:?Falta secreto}
+      RECEPTION_DB_PASSWORD: ${RECEPTION_DB_PASSWORD:?Falta secreto}
+      PRICING_DB_PASSWORD: ${PRICING_DB_PASSWORD:?Falta secreto}
+      HOUSEKEEPING_DB_PASSWORD: ${HOUSEKEEPING_DB_PASSWORD:?Falta secreto}
+      CLIENTS_DB_PASSWORD: ${CLIENTS_DB_PASSWORD:?Falta secreto}
+    volumes:
+      - microservices_pg:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -h 127.0.0.1 -U provisioner -d postgres
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+  ms_catalog:
+    platform: linux/amd64
+    image: ${DOCKERHUB_NAMESPACE:-kawsay-local}/alojamientos-ms_catalog:${IMAGE_TAG:-2.2.0}
+    build:
+      context: .
+      dockerfile: microservices/Dockerfile
+      args:
+        SERVICE_NAME: ms_catalog
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "8080"
+      MICROS_INTERNAL_KEY: ${MICROS_INTERNAL_KEY:?Ejecutar prepare-microservices}
+      NODE_ID: ${NODE_ID:-NODE_ALO_KAWSAY}
+      SEED_DEMO: ${SEED_DEMO:-false}
+      MS_CATALOG_URL: http://ms_catalog:8080
+      MS_ROOMS_URL: http://ms_rooms:8080
+      MS_INVENTORY_URL: http://ms_inventory:8080
+      MS_ORDERS_URL: http://ms_orders:8080
+      MS_RECEPTION_URL: http://ms_reception:8080
+      MS_PRICING_URL: http://ms_pricing:8080
+      MS_HOUSEKEEPING_URL: http://ms_housekeeping:8080
+      MS_CLIENTS_URL: http://ms_clients:8080
+      SERVICE_NAME: ms_catalog
+      DATABASE_URL: postgresql://ms_catalog_app:${CATALOG_DB_PASSWORD}@postgres:5432/alojamientos_catalog
+      DATABASE_SSL: "false"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    init: true
+    restart: unless-stopped
+  ms_rooms:
+    platform: linux/amd64
+    image: ${DOCKERHUB_NAMESPACE:-kawsay-local}/alojamientos-ms_rooms:${IMAGE_TAG:-2.2.0}
+    build:
+      context: .
+      dockerfile: microservices/Dockerfile
+      args:
+        SERVICE_NAME: ms_rooms
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "8080"
+      MICROS_INTERNAL_KEY: ${MICROS_INTERNAL_KEY:?Ejecutar prepare-microservices}
+      NODE_ID: ${NODE_ID:-NODE_ALO_KAWSAY}
+      SEED_DEMO: ${SEED_DEMO:-false}
+      MS_CATALOG_URL: http://ms_catalog:8080
+      MS_ROOMS_URL: http://ms_rooms:8080
+      MS_INVENTORY_URL: http://ms_inventory:8080
+      MS_ORDERS_URL: http://ms_orders:8080
+      MS_RECEPTION_URL: http://ms_reception:8080
+      MS_PRICING_URL: http://ms_pricing:8080
+      MS_HOUSEKEEPING_URL: http://ms_housekeeping:8080
+      MS_CLIENTS_URL: http://ms_clients:8080
+      SERVICE_NAME: ms_rooms
+      DATABASE_URL: postgresql://ms_rooms_app:${ROOMS_DB_PASSWORD}@postgres:5432/alojamientos_rooms
+      DATABASE_SSL: "false"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    init: true
+    restart: unless-stopped
+  ms_inventory:
+    platform: linux/amd64
+    image: ${DOCKERHUB_NAMESPACE:-kawsay-local}/alojamientos-ms_inventory:${IMAGE_TAG:-2.2.0}
+    build:
+      context: .
+      dockerfile: microservices/Dockerfile
+      args:
+        SERVICE_NAME: ms_inventory
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "8080"
+      MICROS_INTERNAL_KEY: ${MICROS_INTERNAL_KEY:?Ejecutar prepare-microservices}
+      NODE_ID: ${NODE_ID:-NODE_ALO_KAWSAY}
+      SEED_DEMO: ${SEED_DEMO:-false}
+      MS_CATALOG_URL: http://ms_catalog:8080
+      MS_ROOMS_URL: http://ms_rooms:8080
+      MS_INVENTORY_URL: http://ms_inventory:8080
+      MS_ORDERS_URL: http://ms_orders:8080
+      MS_RECEPTION_URL: http://ms_reception:8080
+      MS_PRICING_URL: http://ms_pricing:8080
+      MS_HOUSEKEEPING_URL: http://ms_housekeeping:8080
+      MS_CLIENTS_URL: http://ms_clients:8080
+      SERVICE_NAME: ms_inventory
+      DATABASE_URL: postgresql://ms_inventory_app:${INVENTORY_DB_PASSWORD}@postgres:5432/alojamientos_inventory
+      DATABASE_SSL: "false"
+      STOCK_CHANNELS: ${STOCK_CHANNELS:-}
+      BOOKING_REST_STOCK_URL: ${BOOKING_REST_STOCK_URL:-}
+      BOOKING_API_KEY: ${BOOKING_API_KEY:-${API_KEY}}
+      RABBITMQ_URL: ${RABBITMQ_URL:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    init: true
+    restart: unless-stopped
+  ms_orders:
+    platform: linux/amd64
+    image: ${DOCKERHUB_NAMESPACE:-kawsay-local}/alojamientos-ms_orders:${IMAGE_TAG:-2.2.0}
+    build:
+      context: .
+      dockerfile: microservices/Dockerfile
+      args:
+        SERVICE_NAME: ms_orders
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "8080"
+      MICROS_INTERNAL_KEY: ${MICROS_INTERNAL_KEY:?Ejecutar prepare-microservices}
+      NODE_ID: ${NODE_ID:-NODE_ALO_KAWSAY}
+      SEED_DEMO: ${SEED_DEMO:-false}
+      MS_CATALOG_URL: http://ms_catalog:8080
+      MS_ROOMS_URL: http://ms_rooms:8080
+      MS_INVENTORY_URL: http://ms_inventory:8080
+      MS_ORDERS_URL: http://ms_orders:8080
+      MS_RECEPTION_URL: http://ms_reception:8080
+      MS_PRICING_URL: http://ms_pricing:8080
+      MS_HOUSEKEEPING_URL: http://ms_housekeeping:8080
+      MS_CLIENTS_URL: http://ms_clients:8080
+      SERVICE_NAME: ms_orders
+      DATABASE_URL: postgresql://ms_orders_app:${ORDERS_DB_PASSWORD}@postgres:5432/alojamientos_orders
+      DATABASE_SSL: "false"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    init: true
+    restart: unless-stopped
+  ms_reception:
+    platform: linux/amd64
+    image: ${DOCKERHUB_NAMESPACE:-kawsay-local}/alojamientos-ms_reception:${IMAGE_TAG:-2.2.0}
+    build:
+      context: .
+      dockerfile: microservices/Dockerfile
+      args:
+        SERVICE_NAME: ms_reception
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "8080"
+      MICROS_INTERNAL_KEY: ${MICROS_INTERNAL_KEY:?Ejecutar prepare-microservices}
+      NODE_ID: ${NODE_ID:-NODE_ALO_KAWSAY}
+      SEED_DEMO: ${SEED_DEMO:-false}
+      MS_CATALOG_URL: http://ms_catalog:8080
+      MS_ROOMS_URL: http://ms_rooms:8080
+      MS_INVENTORY_URL: http://ms_inventory:8080
+      MS_ORDERS_URL: http://ms_orders:8080
+      MS_RECEPTION_URL: http://ms_reception:8080
+      MS_PRICING_URL: http://ms_pricing:8080
+      MS_HOUSEKEEPING_URL: http://ms_housekeeping:8080
+      MS_CLIENTS_URL: http://ms_clients:8080
+      SERVICE_NAME: ms_reception
+      DATABASE_URL: postgresql://ms_reception_app:${RECEPTION_DB_PASSWORD}@postgres:5432/alojamientos_reception
+      DATABASE_SSL: "false"
+      RECEPTION_ENCRYPTION_KEY: ${RECEPTION_ENCRYPTION_KEY:?Falta secreto de recepción}
+      BOOKING_CHECKIN_URL_TEMPLATE: ${BOOKING_CHECKIN_URL_TEMPLATE:-}
+      BOOKING_CHECKIN_API_KEY: ${BOOKING_CHECKIN_API_KEY:-${API_KEY}}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    init: true
+    restart: unless-stopped
+  ms_pricing:
+    platform: linux/amd64
+    image: ${DOCKERHUB_NAMESPACE:-kawsay-local}/alojamientos-ms_pricing:${IMAGE_TAG:-2.2.0}
+    build:
+      context: .
+      dockerfile: microservices/Dockerfile
+      args:
+        SERVICE_NAME: ms_pricing
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "8080"
+      MICROS_INTERNAL_KEY: ${MICROS_INTERNAL_KEY:?Ejecutar prepare-microservices}
+      NODE_ID: ${NODE_ID:-NODE_ALO_KAWSAY}
+      SEED_DEMO: ${SEED_DEMO:-false}
+      MS_CATALOG_URL: http://ms_catalog:8080
+      MS_ROOMS_URL: http://ms_rooms:8080
+      MS_INVENTORY_URL: http://ms_inventory:8080
+      MS_ORDERS_URL: http://ms_orders:8080
+      MS_RECEPTION_URL: http://ms_reception:8080
+      MS_PRICING_URL: http://ms_pricing:8080
+      MS_HOUSEKEEPING_URL: http://ms_housekeeping:8080
+      MS_CLIENTS_URL: http://ms_clients:8080
+      SERVICE_NAME: ms_pricing
+      DATABASE_URL: postgresql://ms_pricing_app:${PRICING_DB_PASSWORD}@postgres:5432/alojamientos_pricing
+      DATABASE_SSL: "false"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    init: true
+    restart: unless-stopped
+  ms_housekeeping:
+    platform: linux/amd64
+    image: ${DOCKERHUB_NAMESPACE:-kawsay-local}/alojamientos-ms_housekeeping:${IMAGE_TAG:-2.2.0}
+    build:
+      context: .
+      dockerfile: microservices/Dockerfile
+      args:
+        SERVICE_NAME: ms_housekeeping
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "8080"
+      MICROS_INTERNAL_KEY: ${MICROS_INTERNAL_KEY:?Ejecutar prepare-microservices}
+      NODE_ID: ${NODE_ID:-NODE_ALO_KAWSAY}
+      SEED_DEMO: ${SEED_DEMO:-false}
+      MS_CATALOG_URL: http://ms_catalog:8080
+      MS_ROOMS_URL: http://ms_rooms:8080
+      MS_INVENTORY_URL: http://ms_inventory:8080
+      MS_ORDERS_URL: http://ms_orders:8080
+      MS_RECEPTION_URL: http://ms_reception:8080
+      MS_PRICING_URL: http://ms_pricing:8080
+      MS_HOUSEKEEPING_URL: http://ms_housekeeping:8080
+      MS_CLIENTS_URL: http://ms_clients:8080
+      SERVICE_NAME: ms_housekeeping
+      DATABASE_URL: postgresql://ms_housekeeping_app:${HOUSEKEEPING_DB_PASSWORD}@postgres:5432/alojamientos_housekeeping
+      DATABASE_SSL: "false"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    init: true
+    restart: unless-stopped
+  ms_clients:
+    platform: linux/amd64
+    image: ${DOCKERHUB_NAMESPACE:-kawsay-local}/alojamientos-ms_clients:${IMAGE_TAG:-2.2.0}
+    build:
+      context: .
+      dockerfile: microservices/Dockerfile
+      args:
+        SERVICE_NAME: ms_clients
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "8080"
+      MICROS_INTERNAL_KEY: ${MICROS_INTERNAL_KEY:?Ejecutar prepare-microservices}
+      NODE_ID: ${NODE_ID:-NODE_ALO_KAWSAY}
+      SEED_DEMO: ${SEED_DEMO:-false}
+      MS_CATALOG_URL: http://ms_catalog:8080
+      MS_ROOMS_URL: http://ms_rooms:8080
+      MS_INVENTORY_URL: http://ms_inventory:8080
+      MS_ORDERS_URL: http://ms_orders:8080
+      MS_RECEPTION_URL: http://ms_reception:8080
+      MS_PRICING_URL: http://ms_pricing:8080
+      MS_HOUSEKEEPING_URL: http://ms_housekeeping:8080
+      MS_CLIENTS_URL: http://ms_clients:8080
+      SERVICE_NAME: ms_clients
+      DATABASE_URL: postgresql://ms_clients_app:${CLIENTS_DB_PASSWORD}@postgres:5432/alojamientos_clients
+      DATABASE_SSL: "false"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    init: true
+    restart: unless-stopped
+  gateway:
+    platform: linux/amd64
+    image: ${DOCKERHUB_NAMESPACE:-kawsay-local}/alojamientos-gateway:${IMAGE_TAG:-2.2.0}
+    build:
+      context: .
+      dockerfile: microservices/Dockerfile
+      args:
+        SERVICE_NAME: gateway
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "8080"
+      MICROS_INTERNAL_KEY: ${MICROS_INTERNAL_KEY:?Ejecutar prepare-microservices}
+      NODE_ID: ${NODE_ID:-NODE_ALO_KAWSAY}
+      SEED_DEMO: ${SEED_DEMO:-false}
+      MS_CATALOG_URL: http://ms_catalog:8080
+      MS_ROOMS_URL: http://ms_rooms:8080
+      MS_INVENTORY_URL: http://ms_inventory:8080
+      MS_ORDERS_URL: http://ms_orders:8080
+      MS_RECEPTION_URL: http://ms_reception:8080
+      MS_PRICING_URL: http://ms_pricing:8080
+      MS_HOUSEKEEPING_URL: http://ms_housekeeping:8080
+      MS_CLIENTS_URL: http://ms_clients:8080
+      SERVICE_NAME: gateway
+      OAUTH_JWT_SECRET: ${OAUTH_JWT_SECRET:?Falta secreto}
+      OAUTH_CLIENT_ID: ${OAUTH_CLIENT_ID:-booking-kawsay}
+      OAUTH_CLIENT_SECRET: ${OAUTH_CLIENT_SECRET:?Falta secreto}
+      API_KEY: ${API_KEY:?Falta secreto}
+      STOCK_CHANNELS: ${STOCK_CHANNELS:-}
+    ports:
+      - ${GATEWAY_PORT:-3000}:8080
+    depends_on:
+      ms_catalog:
+        condition: service_healthy
+      ms_rooms:
+        condition: service_healthy
+      ms_inventory:
+        condition: service_healthy
+      ms_orders:
+        condition: service_healthy
+      ms_reception:
+        condition: service_healthy
+      ms_pricing:
+        condition: service_healthy
+      ms_housekeeping:
+        condition: service_healthy
+      ms_clients:
+        condition: service_healthy
+    init: true
+    restart: unless-stopped
+volumes:
+  microservices_pg: {}
