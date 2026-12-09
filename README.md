@@ -16,6 +16,7 @@ La implementación actual utiliza un BFF en Vercel, un gateway y ocho microservi
 | **[BFF](docs/arquitectura/bff.md)** | Adaptación para web y móvil, sesión, cotizaciones y enlaces al código. |
 | **[Gateway](docs/arquitectura/gateway.md)** | Entrada HTTP, autenticación, scopes y llamadas a los microservicios. |
 | **[Bus de eventos y RabbitMQ](docs/arquitectura/bus-de-eventos.md)** | Outbox, worker, exchange, cola, confirmaciones, reintentos y acceso privado al panel. |
+| **[App móvil y migración a MAUI](docs/arquitectura/app-movil-maui.md)** | C#, XAML, MVVM, pantallas, navegación, sesión, API, reservas y generación del APK, con enlaces al código. |
 
 Cada apartado incluye enlaces a archivos y líneas del código para abrirlos durante la demostración. Las credenciales del broker compartido permanecen fuera de GitHub; la guía indica dónde encontrarlas localmente.
 

@@ -13,6 +13,7 @@ La aplicación tiene **ocho microservicios y un gateway en Azure**, un **BFF en 
 | [Gateway](gateway.md) | Entrada al dominio, autenticación y enrutamiento. | [gateway.cjs](../../microservices/runtime/gateway.cjs#L29) |
 | [Bus de eventos](bus-de-eventos.md) | Outbox, worker, RabbitMQ, colas y confirmaciones. | [worker.cjs](../../microservices/runtime/worker.cjs#L44) |
 | [Acceso al panel de RabbitMQ](bus-de-eventos.md#acceso-al-panel-y-configuración) | Cómo mostrar el broker sin publicar las credenciales. | [Configuración del despliegue](../../scripts/migrate-azure-subscription.cjs#L29) |
+| [App móvil y migración a MAUI](app-movil-maui.md) | MVVM, XAML, navegación, sesión, reservas y APK. | [MauiProgram.cs](../../SocioMobileApp/MauiProgram.cs#L8) |
 
 ## Diagrama del sistema
 
