@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="790" viewBox="0 0 1000 790" role="img" aria-labelledby="title desc">
+ <title id="title">Arquitectura de Kawsay Estancias</title>
+ <desc id="desc">Web y móvil acceden al BFF de Vercel. Booking y el BFF acceden al gateway de Azure; el catálogo móvil también lo consulta directamente. El gateway dirige solicitudes a ocho servicios con esquemas propios en Supabase. Inventario publica eventos a RabbitMQ en CloudAMQP y Booking los consume.</desc>
+ <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2D6554"/></marker></defs>
+ <style>text{font-family:Arial,sans-serif;fill:#183F37}.box{fill:#FFF;stroke:#759B88;stroke-width:1.5}.soft{fill:#EDF4EA;stroke:#759B88;stroke-width:1.5}.edge{fill:none;stroke:#2D6554;stroke-width:2;marker-end:url(#arrow)}.name{font-size:18px;font-weight:700}.sub{font-size:13px;fill:#405F50}.label{font-size:12px;fill:#405F50}</style>
+ <rect width="1000" height="790" rx="16" fill="#F6F7F2"/>
+ <text x="30" y="36" class="name" style="font-size:24px">Kawsay Estancias</text><text x="30" y="58" class="sub">Solicitudes HTTPS y comunicación asíncrona de disponibilidad</text>
+ <rect x="30" y="85" width="260" height="60" rx="10" class="box"/><text x="160" y="111" text-anchor="middle" class="name">Web React</text><text x="160" y="131" text-anchor="middle" class="sub">Clientes y administración</text>
+ <rect x="370" y="85" width="260" height="60" rx="10" class="box"/><text x="500" y="111" text-anchor="middle" class="name">App .NET MAUI</text><text x="500" y="131" text-anchor="middle" class="sub">Cliente móvil Android</text>
+ <rect x="710" y="85" width="260" height="60" rx="10" class="box"/><text x="840" y="111" text-anchor="middle" class="name">Booking central</text><text x="840" y="131" text-anchor="middle" class="sub">Sistema consumidor externo</text>
+ <rect x="30" y="220" width="410" height="70" rx="10" class="soft"/><text x="235" y="248" text-anchor="middle" class="name">BFF en Vercel</text><text x="235" y="271" text-anchor="middle" class="sub">Sesión y adaptación · /api/v2/web</text>
+ <rect x="550" y="220" width="420" height="70" rx="10" class="soft"/><text x="760" y="248" text-anchor="middle" class="name">Gateway en Azure</text><text x="760" y="271" text-anchor="middle" class="sub">Autenticación y enrutamiento · /api/v2</text>
+ <path class="edge" d="M160 145V220"/><text x="44" y="184" class="label">Interfaz web</text>
+ <path class="edge" d="M450 145V175H315V220"/><text x="316" y="169" class="label">Sesión y reservas</text>
+ <path class="edge" d="M550 145V175H675V220"/><text x="563" y="169" class="label">Catálogo</text>
+ <path class="edge" d="M840 145V220"/><text x="853" y="185" class="label">API del socio</text>
+ <path class="edge" d="M440 255H550"/><text x="452" y="246" class="label">HTTPS</text>
+ <rect x="30" y="350" width="940" height="245" rx="14" fill="#FFF" stroke="#759B88" stroke-width="1.5"/>
+ <text x="50" y="379" class="name">Ocho servicios de dominio en Azure</text><text x="50" y="399" class="sub">Comandos HTTP/JSON protegidos con clave interna</text>
+ <path class="edge" d="M760 290V350"/>
+ <g class="sub" text-anchor="middle">
+  <rect x="50" y="418" width="210" height="49" rx="7" class="soft"/><text x="155" y="448">Catálogo</text>
+  <rect x="280" y="418" width="210" height="49" rx="7" class="soft"/><text x="385" y="448">Habitaciones</text>
+  <rect x="510" y="418" width="210" height="49" rx="7" class="soft"/><text x="615" y="448">Inventario</text>
+  <rect x="740" y="418" width="210" height="49" rx="7" class="soft"/><text x="845" y="448">Precios</text>
+  <rect x="50" y="482" width="210" height="49" rx="7" class="soft"/><text x="155" y="512">Órdenes</text>
+  <rect x="280" y="482" width="210" height="49" rx="7" class="soft"/><text x="385" y="512">Clientes</text>
+  <rect x="510" y="482" width="210" height="49" rx="7" class="soft"/><text x="615" y="512">Recepción</text>
+  <rect x="740" y="482" width="210" height="49" rx="7" class="soft"/><text x="845" y="512">Limpieza</text>
+ </g>
+ <text x="50" y="567" class="sub">Inventario conserva la outbox y ejecuta el worker de stock.</text>
+ <rect x="30" y="665" width="460" height="72" rx="10" class="soft"/><text x="260" y="694" text-anchor="middle" class="name">Supabase PostgreSQL</text><text x="260" y="717" text-anchor="middle" class="sub">Esquema y rol propios por servicio</text>
+ <rect x="550" y="665" width="420" height="72" rx="10" class="soft"/><text x="760" y="694" text-anchor="middle" class="name">RabbitMQ en CloudAMQP</text><text x="760" y="717" text-anchor="middle" class="sub">booking.events → q.stock.actualizado</text>
+ <path class="edge" d="M260 595V665"/><text x="273" y="635" class="label">Persistencia de dominio</text>
+ <path class="edge" d="M760 595V665"/><text x="773" y="625" class="label">Publicación de Inventario</text><text x="773" y="643" class="label">AMQPS · stock.updated</text>
+ <text x="30" y="771" class="sub">Booking consume el stock del broker. Inventario también envía stock por REST; los canales tienen ACK separados.</text>
+</svg>

@@ -4,6 +4,23 @@ Marketplace y administración de alojamientos desarrollados sobre [Plantilla-Int
 
 **El despliegue público con base de datos operativa es obligatorio para la evaluación.** Publicado y verificado: [marketplace](https://booking-prototipo-alojamientos.vercel.app), [administración](https://booking-prototipo-alojamientos.vercel.app/admin) y [Swagger](https://booking-prototipo-alojamientos.vercel.app/api/docs). Evidencias y fecha de comprobación en [docs/evidencias.md](docs/evidencias.md).
 
+## Arquitectura y guía para la exposición
+
+La implementación actual utiliza un BFF en Vercel, un gateway y ocho microservicios en Azure, esquemas de dominio en Supabase y un bus RabbitMQ en CloudAMQP. La app móvil MAUI utiliza el backend existente.
+
+![Arquitectura del sistema Kawsay Estancias](docs/arquitectura/arquitectura.svg)
+
+| Apartado para el profesor | Contenido |
+|---|---|
+| **[Arquitectura del sistema](docs/arquitectura/README.md)** | Diagrama, responsabilidades, datos, despliegue y recorrido de una reserva. |
+| **[BFF](docs/arquitectura/bff.md)** | Adaptación para web y móvil, sesión, cotizaciones y enlaces al código. |
+| **[Gateway](docs/arquitectura/gateway.md)** | Entrada HTTP, autenticación, scopes y llamadas a los microservicios. |
+| **[Bus de eventos y RabbitMQ](docs/arquitectura/bus-de-eventos.md)** | Outbox, worker, exchange, cola, confirmaciones, reintentos y acceso privado al panel. |
+
+Cada apartado incluye enlaces a archivos y líneas del código para abrirlos durante la demostración. Las credenciales del broker compartido permanecen fuera de GitHub; la guía indica dónde encontrarlas localmente.
+
+Las instrucciones locales y funcionalidades iniciales de las secciones siguientes corresponden al backend de origen. Para la arquitectura desplegada y la integración actual, consultar los apartados anteriores.
+
 ## Ejecutar localmente
 
 Requiere Node.js 22 o superior.
