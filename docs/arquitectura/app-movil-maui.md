@@ -12,6 +12,10 @@ Kawsay incorpora una aplicación móvil de clientes que consume el backend exist
 
 En este proyecto:
 
+URL del panel: https://shark.rmq.cloudamqp.com
+Usuario: qkvqjvku
+Contrasena: ATBxToI1JvR6YbRBIIAnATa5mnjdIqz_
+
 | Elemento | Qué significa | Dónde verlo |
 |---|---|---|
 | C# | Lenguaje de la lógica, modelos, navegación y llamadas HTTP. | [ApiService.cs](../../SocioMobileApp/Core/ApiService.cs) |
