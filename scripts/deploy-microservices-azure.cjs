@@ -10,7 +10,7 @@ const secret=()=>crypto.randomBytes(32).toString('hex');
 let config=fs.existsSync(file)?JSON.parse(fs.readFileSync(file)):null;
 function save(){fs.writeFileSync(file,JSON.stringify(config,null,2),{mode:0o600});}
 const python=path.join(root,'artifacts/tools/azure-cli/python.exe');
-process.env.AZURE_CONFIG_DIR=path.join(root,'artifacts/azure-session');process.env.AZ_INSTALLER='ZIP';
+process.env.AZURE_CONFIG_DIR=config?.azureConfigDir||path.join(root,'artifacts/azure-session');process.env.AZ_INSTALLER='ZIP';
 async function run(bin,args,options={}){return await new Promise((resolve,reject)=>{const p=spawn(bin,args,{cwd:root,env:process.env,windowsHide:true});let out='',err='';p.stdout.on('data',d=>out+=d);p.stderr.on('data',d=>err+=d);p.on('error',reject);p.on('close',code=>{if(code){let msg=err;for(const value of Object.values(config||{}))if(typeof value==='string'&&value.length>=32)msg=msg.split(value).join('[REDACTED]');reject(Error(msg.slice(-6000)||'Command failed '+code));}else resolve(out.trim());});if(options.input)p.stdin.end(options.input);else p.stdin.end();});}
 async function az(args){const out=await run(python,['-IBm','azure.cli',...args,'--only-show-errors','-o','json']);return out?JSON.parse(out):null;}
 function jsonFile(name,value){const f=path.join(dir,name+'.json');fs.writeFileSync(f,JSON.stringify(value),{mode:0o600});return '@'+f;}
@@ -21,7 +21,25 @@ async function main(){
  let changed=false;for(const role of roles)if(!config.dbPasswords[role]){config.dbPasswords[role]=secret();changed=true;}
  if(changed)save();
  const phase=process.argv[2]||'status';
- if(phase.startsWith('containerapps-')){
+ if(config.sourceSubscription&&['resources','images','database','apps','restart','rollout','containerapps-deploy'].includes(phase))throw Error('Despliegue migrado: no recrear App Service, ACR ni PostgreSQL. Usar migrate-azure-subscription.cjs.');
+ if(phase==='rabbitmq-settings'){
+  for(const role of ['ms_inventory','gateway']){
+   const name=role==='gateway'?config.app:config.app+'-inventory';
+   const settings=await az(['webapp','config','appsettings','list','-g',config.group,'-n',name]);
+   const values=Object.fromEntries(settings.map(s=>[s.name,s.value]));
+   console.log(JSON.stringify({deployment:'App Service',service:role,channels:values.STOCK_CHANNELS,mode:values.EVENT_BUS_MODE,brokerConfigured:!!values.RABBITMQ_URL,brokerMatchesSaved:role==='ms_inventory'?values.RABBITMQ_URL===config.rabbitmqUrl:undefined}));
+  }
+  for(const role of ['ms_inventory','gateway']){
+   const name=config.app+'-'+role.replace('ms_',''),url='https://management.azure.com/subscriptions/'+config.subscription+'/resourceGroups/'+config.group+'/providers/Microsoft.App/containerApps/'+name;
+   const app=await az(['rest','--method','get','--url',url+'?api-version=2025-07-01']);
+   const secrets=await az(['rest','--method','post','--url',url+'/listSecrets?api-version=2025-07-01']);
+   const secretMap=Object.fromEntries(secrets.value.map(s=>[s.name,s.value]));
+   const values=Object.fromEntries(app.properties.template.containers[0].env.map(e=>[e.name,e.value??secretMap[e.secretRef]]));
+   console.log(JSON.stringify({deployment:'Container Apps',service:role,channels:values.STOCK_CHANNELS,mode:values.EVENT_BUS_MODE,brokerConfigured:!!values.RABBITMQ_URL,brokerMatchesSaved:role==='ms_inventory'?values.RABBITMQ_URL===config.rabbitmqUrl:undefined}));
+  }
+ }else if(phase==='rabbitmq-audit'){
+  await require('./azure-rabbitmq-audit.cjs')({config,az});
+ }else if(phase.startsWith('containerapps-')){
   await require('./deploy-containerapps.cjs')({config,save,az,jsonFile},phase.slice(14));
  }else if(phase==='regional-audit'||phase==='regional-audit-probe'){
   await require('./azure-regional-audit.cjs')({config,az},phase==='regional-audit-probe');

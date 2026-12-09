@@ -1,0 +1,506 @@
+{
+  "cutoff": "2026-12-08",
+  "folios": 52,
+  "pages": 70,
+  "diagrams": 70,
+  "allTopicsHaveDiagram": true,
+  "originalEditionPreserved": true,
+  "sourceHashesUnchanged": true,
+  "sourceFiles": 166,
+  "secretMatches": 0,
+  "documentationOnly": true,
+  "liveTestsExecutedForDocument": false,
+  "layout": [
+    {
+      "page": 1,
+      "id": "page",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 2,
+      "id": "page index",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 3,
+      "id": "page update-index",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 4,
+      "id": "base",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 5,
+      "id": "folio-1",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 6,
+      "id": "folio-2",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 7,
+      "id": "folio-3",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 8,
+      "id": "folio-4",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 9,
+      "id": "folio-5",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 10,
+      "id": "s7",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 11,
+      "id": "folio-6",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 12,
+      "id": "folio-7",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 13,
+      "id": "folio-8",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 14,
+      "id": "folio-9",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 15,
+      "id": "folio-10",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 16,
+      "id": "folio-11",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 17,
+      "id": "folio-12",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 18,
+      "id": "folio-13",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 19,
+      "id": "s8",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 20,
+      "id": "folio-14",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 21,
+      "id": "folio-15",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 22,
+      "id": "folio-16",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 23,
+      "id": "folio-17",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 24,
+      "id": "folio-18",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 25,
+      "id": "folio-19",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 26,
+      "id": "folio-20",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 27,
+      "id": "folio-21",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 28,
+      "id": "s9",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 29,
+      "id": "folio-22",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 30,
+      "id": "folio-23",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 31,
+      "id": "folio-24",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 32,
+      "id": "folio-25",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 33,
+      "id": "folio-26",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 34,
+      "id": "folio-27",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 35,
+      "id": "folio-28",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 36,
+      "id": "folio-29",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 37,
+      "id": "folio-30",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 38,
+      "id": "s10",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 39,
+      "id": "folio-31",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 40,
+      "id": "folio-32",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 41,
+      "id": "folio-33",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 42,
+      "id": "folio-34",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 43,
+      "id": "folio-35",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 44,
+      "id": "s11",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 45,
+      "id": "folio-36",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 46,
+      "id": "folio-37",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 47,
+      "id": "folio-38",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 48,
+      "id": "folio-39",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 49,
+      "id": "folio-40",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 50,
+      "id": "folio-41",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 51,
+      "id": "folio-42",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 52,
+      "id": "folio-43",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 53,
+      "id": "folio-44",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 54,
+      "id": "folio-45",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 55,
+      "id": "folio-46",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 56,
+      "id": "folio-47",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 57,
+      "id": "folio-48",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 58,
+      "id": "folio-49",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 59,
+      "id": "folio-50",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 60,
+      "id": "folio-51",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 61,
+      "id": "folio-52",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 62,
+      "id": "page annex",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 63,
+      "id": "page annex",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 64,
+      "id": "page annex",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 65,
+      "id": "page annex",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 66,
+      "id": "page annex",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 67,
+      "id": "page annex",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 68,
+      "id": "page annex",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 69,
+      "id": "page annex",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    },
+    {
+      "page": 70,
+      "id": "page annex",
+      "height": 1123,
+      "overflow": false,
+      "diagrams": 1
+    }
+  ],
+  "pdfBytes": 1437878
+}

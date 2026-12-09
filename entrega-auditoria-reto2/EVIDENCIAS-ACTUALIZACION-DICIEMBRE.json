@@ -1,0 +1,181 @@
+{
+  "cutoff": "2026-12-08",
+  "infrastructure": {
+    "date": "2026-12-08T14:11:07.836Z",
+    "base": "https://kawsay-alo-6ac3f73-gateway.agreeablesea-9344b1ea.chilecentral.azurecontainerapps.io/api/v2",
+    "checks": [
+      {
+        "role": "ms_catalog",
+        "state": "Succeeded",
+        "scale": "0..1"
+      },
+      {
+        "role": "ms_rooms",
+        "state": "Succeeded",
+        "scale": "0..1"
+      },
+      {
+        "role": "ms_inventory",
+        "state": "Succeeded",
+        "scale": "0..1"
+      },
+      {
+        "role": "ms_orders",
+        "state": "Succeeded",
+        "scale": "0..1"
+      },
+      {
+        "role": "ms_reception",
+        "state": "Succeeded",
+        "scale": "0..1"
+      },
+      {
+        "role": "ms_pricing",
+        "state": "Succeeded",
+        "scale": "0..1"
+      },
+      {
+        "role": "ms_housekeeping",
+        "state": "Succeeded",
+        "scale": "0..1"
+      },
+      {
+        "role": "ms_clients",
+        "state": "Succeeded",
+        "scale": "0..1"
+      },
+      {
+        "role": "gateway",
+        "state": "Succeeded",
+        "scale": "0..1"
+      },
+      {
+        "route": "/alojamientos/health",
+        "status": 200,
+        "health": "HEALTHY"
+      },
+      {
+        "route": "/alojamientos?limit=1",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "route": "/alojamientos/HTL-KAWSAY-001/habitaciones",
+        "status": 200
+      }
+    ]
+  },
+  "serviceAudit": {
+    "date": "2026-12-08T14:10:39.651Z",
+    "checks": [
+      {
+        "role": "ms_catalog",
+        "database": "UP",
+        "anonymous": 401
+      },
+      {
+        "role": "ms_rooms",
+        "database": "UP",
+        "anonymous": 401
+      },
+      {
+        "role": "ms_inventory",
+        "database": "UP",
+        "anonymous": 401
+      },
+      {
+        "role": "ms_orders",
+        "database": "UP",
+        "anonymous": 401
+      },
+      {
+        "role": "ms_reception",
+        "database": "UP",
+        "anonymous": 401
+      },
+      {
+        "role": "ms_pricing",
+        "database": "UP",
+        "anonymous": 401
+      },
+      {
+        "role": "ms_housekeeping",
+        "database": "UP",
+        "anonymous": 401
+      },
+      {
+        "role": "ms_clients",
+        "database": "UP",
+        "anonymous": 401
+      }
+    ]
+  },
+  "website": {
+    "date": "2026-12-08T14:16:30.789Z",
+    "base": "https://booking-prototipo-alojamientos.vercel.app",
+    "readOnly": true,
+    "checks": [
+      {
+        "check": "Administrator login",
+        "passed": true
+      },
+      {
+        "route": "/api/v2/web/config",
+        "status": 200
+      },
+      {
+        "route": "/api/v2/web/admin/accommodations",
+        "status": 200,
+        "count": 8
+      },
+      {
+        "route": "/api/v2/web/admin/orders",
+        "status": 200,
+        "count": 83
+      },
+      {
+        "check": "Anonymous orders denied",
+        "status": 401
+      }
+    ]
+  },
+  "stock": {
+    "date": "2026-12-08T14:17:39.737Z",
+    "historicalDeliveries": 423,
+    "rabbitmqAcknowledged": 423,
+    "restAcknowledged": 423,
+    "pendingRabbitmq": 0,
+    "pendingRest": 0,
+    "readOnly": true,
+    "newMessagePublished": false
+  },
+  "syncDiagnosis": {
+    "date": "2026-12-08T16:00:41.260Z",
+    "node": "NODE_ALO_KAWSAY_E_FCKP",
+    "registeredBase": "https://kawsay-alo-78f5556.azurewebsites.net/api/v2",
+    "registeredBaseHttp": 403,
+    "newBase": "https://kawsay-alo-6ac3f73-gateway.agreeablesea-9344b1ea.chilecentral.azurecontainerapps.io/api/v2",
+    "newBaseHttp": 200,
+    "cause": "Booking retains old disabled Azure App Service URL",
+    "centralNodeModified": false
+  },
+  "mobileTests": {
+    "date": "2026-12-08T14:11:05.187836+00:00",
+    "checks": 38,
+    "passed": true,
+    "liveReadOnly": true,
+    "livePurchases": false
+  },
+  "apk": {
+    "date": "2026-12-08T14:11:22.6468314+00:00",
+    "validSignature": true,
+    "package": "ec.kawsay.estancias.mobile",
+    "cleartextAllowed": false,
+    "backupsAllowed": false,
+    "debuggable": false,
+    "bytes": 15198905,
+    "sha256": "1A0D00A9BE554E5ECD1CACF73DD3EC52679A6D724056269DB479A5461E0669D6",
+    "physicalDeviceTested": false,
+    "livePurchaseTested": false
+  }
+}

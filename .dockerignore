@@ -16,6 +16,8 @@ test
 .aws
 .codex
 .agents
+SocioMobileApp
+entrega-auditoria-reto2
 *.log
 *.zip
 *.tar

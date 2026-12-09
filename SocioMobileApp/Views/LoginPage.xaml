@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:vm="clr-namespace:SocioMobileApp.ViewModels" x:Class="SocioMobileApp.Views.LoginPage" x:DataType="vm:LoginViewModel" Title="Mi cuenta">
+ <ScrollView><VerticalStackLayout Padding="22,22,22,30" Spacing="20">
+  <VerticalStackLayout Spacing="9"><Label Text="TU ESPACIO KAWSAY" Style="{StaticResource Eyebrow}" /><Label Text="Viaja a tu ritmo." Style="{StaticResource PageHeading}" FontSize="32" /><Label Text="Guarda tus planes y encuentra tu próxima estancia." TextColor="#626F67" /></VerticalStackLayout>
+  <Border Style="{StaticResource FormCard}" IsVisible="{Binding HasSession}"><VerticalStackLayout Spacing="14"><Border BackgroundColor="#EAF0E5" StrokeThickness="0" WidthRequest="56" HeightRequest="56" HorizontalOptions="Start" StrokeShape="RoundRectangle 18"><Image Source="nav_account.png" HeightRequest="26" WidthRequest="26" /></Border><Label Text="Qué bueno tenerte aquí" Style="{StaticResource SectionHeading}" /><Label Text="{Binding Cuenta}" LineHeight="1.5" /><Button Text="Cerrar sesión" Style="{StaticResource SecondaryButton}" Command="{Binding SalirCommand}" /></VerticalStackLayout></Border>
+  <Border Style="{StaticResource FormCard}"><Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding HasSession}" Value="True"><Setter Property="IsVisible" Value="False" /></DataTrigger></Border.Triggers><VerticalStackLayout Spacing="14">
+   <Label Text="Bienvenido a Kawsay" Style="{StaticResource SectionHeading}" /><Label Text="Inicia sesión para gestionar tus reservas." Style="{StaticResource Caption}" />
+   <VerticalStackLayout Spacing="5"><Label Text="Correo electrónico" Style="{StaticResource FieldLabel}" /><Entry Text="{Binding Email}" Keyboard="Email" Placeholder="nombre@correo.com" AutomationId="LoginEmail" ReturnType="Next" /></VerticalStackLayout>
+   <VerticalStackLayout Spacing="5"><Label Text="Contraseña" Style="{StaticResource FieldLabel}" /><Entry Text="{Binding Password}" IsPassword="True" Placeholder="Tu contraseña" AutomationId="LoginPassword" ReturnType="Done" /></VerticalStackLayout>
+   <Grid ColumnDefinitions="Auto,*" ColumnSpacing="4"><CheckBox IsChecked="{Binding Registrar}" Color="#183F37" /><Label Grid.Column="1" Text="Soy nuevo, quiero crear una cuenta" FontSize="12" VerticalOptions="Center" /></Grid>
+   <VerticalStackLayout IsVisible="{Binding Registrar}" Spacing="5"><Label Text="Nombre completo" Style="{StaticResource FieldLabel}" /><Entry Text="{Binding Nombre}" Placeholder="¿Cómo te llamas?" /><Label Text="Usa entre 10 y 128 caracteres para tu contraseña." Style="{StaticResource Caption}" /></VerticalStackLayout>
+   <Button Text="Continuar  →" Command="{Binding EntrarCommand}" AutomationId="LoginSubmit" />
+  </VerticalStackLayout></Border>
+  <Label Text="{Binding Error}" Style="{StaticResource Feedback}" /><ActivityIndicator IsRunning="{Binding Busy}" IsVisible="{Binding Busy}" />
+  <Label Text="Un lugar para desconectar. Una cuenta para organizarlo todo." HorizontalTextAlignment="Center" Style="{StaticResource Caption}" Margin="16,6" />
+ </VerticalStackLayout></ScrollView>
+</ContentPage>

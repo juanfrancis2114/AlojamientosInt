@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:m="clr-namespace:Kawsay.Mobile.Core;assembly=Kawsay.Mobile.Core" x:Class="SocioMobileApp.Views.VoucherQrPage" x:DataType="m:ReservaModel" Title="Tu comprobante">
+ <ScrollView><VerticalStackLayout Padding="22,18,22,30" Spacing="18">
+  <VerticalStackLayout Spacing="8"><Label Text="TODO LISTO PARA TU VIAJE" Style="{StaticResource Eyebrow}" /><Label Text="Tu próxima estancia" Style="{StaticResource PageHeading}" FontSize="28" /></VerticalStackLayout>
+  <Border Padding="22" StrokeShape="RoundRectangle 24"><VerticalStackLayout Spacing="16">
+   <Grid ColumnDefinitions="*,Auto"><Label Text="kawsay" FontSize="24" FontFamily="OpenSansSemibold" /><Border Grid.Column="1" Padding="10,6" BackgroundColor="#EAF0E5" StrokeThickness="0" StrokeShape="RoundRectangle 10" VerticalOptions="Center"><Label Text="{Binding EstadoTexto}" FontSize="11" FontFamily="OpenSansSemibold" /></Border></Grid>
+   <Label Text="{Binding Hotel}" FontSize="22" FontFamily="OpenSansSemibold" /><Label Text="{Binding Codigo}" FontSize="12" LineBreakMode="CharacterWrap" TextColor="#626F67" />
+   <BoxView HeightRequest="1" Color="#E4E7DE" /><Image x:Name="QrImage" HeightRequest="210" WidthRequest="210" BackgroundColor="White" SemanticProperties.Description="Código QR del localizador real de la reserva" />
+   <Label Text="Presenta este localizador y tu documento al llegar. El QR identifica tu reserva; recepción confirma tu llegada." Style="{StaticResource Caption}" HorizontalTextAlignment="Center" />
+   <BoxView HeightRequest="1" Color="#E4E7DE" />
+   <VerticalStackLayout Spacing="6"><Label Text="TU ESTANCIA" Style="{StaticResource Eyebrow}" /><Label Text="{Binding Detalle}" LineHeight="1.4" /><Label Text="{Binding Tipo}" Style="{StaticResource Caption}" /></VerticalStackLayout>
+   <VerticalStackLayout Spacing="6"><Label Text="TITULAR" Style="{StaticResource Eyebrow}" /><Label Text="{Binding Titular}" FontFamily="OpenSansSemibold" /><Label Text="{Binding Documento}" Style="{StaticResource Caption}" /></VerticalStackLayout>
+   <BoxView HeightRequest="1" Color="#E4E7DE" /><Label Text="{Binding Fiscal}" Style="{StaticResource Caption}" LineHeight="1.4" />
+   <Grid ColumnDefinitions="*,Auto"><Label Text="Total" VerticalOptions="Center" /><Label Grid.Column="1" Text="{Binding Total}" FontSize="25" FontFamily="OpenSansSemibold" /></Grid>
+  </VerticalStackLayout></Border>
+  <Label Text="{Binding Politica}" Style="{StaticResource Caption}" /><Button Text="Ir a mis reservas" Clicked="Reservations" /><Button Text="Seguir explorando" Style="{StaticResource QuietButton}" Clicked="Catalog" />
+ </VerticalStackLayout></ScrollView>
+</ContentPage>

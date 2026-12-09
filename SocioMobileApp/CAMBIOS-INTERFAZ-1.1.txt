@@ -1,0 +1,22 @@
+﻿KAWSAY ESTANCIAS - INTERFAZ MOVIL 1.1
+
+Cambios
+- Navegacion inferior: Explorar, Reservas y Cuenta.
+- Catalogo con fotografias grandes, ubicacion y tarifa separadas.
+- Busqueda local por nombre o ciudad, sin distinguir tildes o mayusculas.
+- Las actualizaciones sin cambios no reconstruyen toda la lista del catalogo.
+- Formularios organizados en fechas, ocupantes y datos del titular.
+- Reservas con estado en espanol y comprobante QR reorganizado.
+- Pantalla de cuenta con presentacion distinta para una sesion iniciada.
+- Paleta verde y crema; se sustituyo el morado del tema Android.
+- Se retiraron de las pantallas las referencias tecnicas a Azure y claves.
+
+Instalacion
+Instalar Kawsay-Estancias-1.1.apk en Android ARM64 sobre la version anterior.
+La aplicacion conserva su identificador ec.kawsay.estancias.mobile.
+El APK no se instala en iPhone.
+
+Alcance de la verificacion
+Compilacion Release, firma y pruebas locales de logica del cliente.
+No hay dispositivo conectado para acreditar la apariencia o navegacion real.
+No se modificaron el backend, sus contratos ni los datos productivos.

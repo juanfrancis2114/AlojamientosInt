@@ -6,3 +6,5 @@ playwright-report/
 .env.*
 test/
 resources/
+SocioMobileApp/
+entrega-auditoria-reto2/

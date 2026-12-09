@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+*.user
+*.apk
+*.aab
+*.keystore
+*.jks
+tools/dotnet-install.ps1
+evidence/local-*

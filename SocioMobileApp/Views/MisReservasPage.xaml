@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:vm="clr-namespace:SocioMobileApp.ViewModels" xmlns:m="clr-namespace:Kawsay.Mobile.Core;assembly=Kawsay.Mobile.Core" x:Class="SocioMobileApp.Views.MisReservasPage" x:DataType="vm:MisReservasViewModel" Title="Reservas" Shell.NavBarIsVisible="False">
+ <Grid RowDefinitions="Auto,*">
+  <VerticalStackLayout Padding="22,26,22,12" Spacing="7"><Label Text="TUS PRÓXIMAS HISTORIAS" Style="{StaticResource Eyebrow}" /><Grid ColumnDefinitions="*,Auto"><Label Text="Mis reservas" Style="{StaticResource PageHeading}" /><Button Grid.Column="1" Text="↻" FontSize="24" Style="{StaticResource QuietButton}" Command="{Binding RefreshCommand}" SemanticProperties.Description="Actualizar reservas" /></Grid><Label Text="Tus estancias, siempre a mano." TextColor="#626F67" /><Label Text="{Binding Aviso}" Style="{StaticResource Feedback}" /><ActivityIndicator IsRunning="{Binding Mutating}" IsVisible="{Binding Mutating}" /></VerticalStackLayout>
+  <RefreshView Grid.Row="1" IsRefreshing="{Binding IsRefreshing, Mode=TwoWay}" Command="{Binding RefreshCommand}">
+   <CollectionView ItemsSource="{Binding Reservas}" SelectionMode="None" Margin="20,4">
+    <CollectionView.EmptyView><Border Padding="24" Margin="0,18" BackgroundColor="White"><VerticalStackLayout Spacing="16"><Image Source="nav_bookings.png" HeightRequest="40" WidthRequest="40" /><Label Text="Tu próxima escapada empieza aquí" Style="{StaticResource SectionHeading}" HorizontalTextAlignment="Center" /><ActivityIndicator IsRunning="{Binding Cargando}" IsVisible="{Binding Cargando}" /><Label Text="{Binding MensajeVacio}" TextColor="#626F67" HorizontalTextAlignment="Center" /><Button Text="Mi cuenta" Command="{Binding CuentaCommand}" /><Button Text="Actualizar" Style="{StaticResource QuietButton}" Command="{Binding RefreshCommand}" /></VerticalStackLayout></Border></CollectionView.EmptyView>
+    <CollectionView.ItemTemplate><DataTemplate x:DataType="m:ReservaModel"><Border Margin="0,0,0,18" Padding="19"><VerticalStackLayout Spacing="12">
+     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8"><Label Text="TU ESTANCIA" Style="{StaticResource Eyebrow}" VerticalOptions="Center" /><Border Grid.Column="1" BackgroundColor="#EAF0E5" StrokeThickness="0" Padding="9,5" StrokeShape="RoundRectangle 9"><Label Text="{Binding EstadoTexto}" FontSize="10" FontFamily="OpenSansSemibold" /></Border></Grid>
+     <Label Text="{Binding Hotel}" FontSize="21" FontFamily="OpenSansSemibold" /><Label Text="{Binding Codigo, StringFormat='Reserva {0}'}" Style="{StaticResource Caption}" />
+     <Border BackgroundColor="#F6F7F1" StrokeThickness="0" Padding="12" StrokeShape="RoundRectangle 12"><Label Text="{Binding Detalle}" FontSize="13" LineHeight="1.4" /></Border>
+     <Grid ColumnDefinitions="*,Auto"><Label Text="Total de la reserva" Style="{StaticResource Caption}" VerticalOptions="Center" /><Label Grid.Column="1" Text="{Binding Total}" FontSize="22" FontFamily="OpenSansSemibold" /></Grid>
+     <Label Text="{Binding Politica}" Style="{StaticResource Caption}" /><Button Text="Ver mi comprobante  →" Clicked="Voucher" /><Button Text="Solicitar cancelación" Style="{StaticResource DangerButton}" IsVisible="{Binding PermiteSolicitarCancelacion}" Clicked="Cancel" />
+    </VerticalStackLayout></Border></DataTemplate></CollectionView.ItemTemplate>
+   </CollectionView>
+  </RefreshView>
+ </Grid>
+</ContentPage>

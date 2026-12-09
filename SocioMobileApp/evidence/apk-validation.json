@@ -1,0 +1,12 @@
+﻿{
+    "date":  "2026-12-09T12:46:58.0003710+00:00",
+    "validSignature":  true,
+    "package":  "ec.kawsay.estancias.mobile",
+    "cleartextAllowed":  false,
+    "backupsAllowed":  false,
+    "debuggable":  false,
+    "bytes":  15253847,
+    "sha256":  "BAFCDF3D6EE6929B4170A5C3B58422DE3F43BECD126A530E231258DFDE058863",
+    "physicalDeviceTested":  false,
+    "livePurchaseTested":  false
+}

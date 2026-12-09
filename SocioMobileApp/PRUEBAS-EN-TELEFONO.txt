@@ -1,0 +1,32 @@
+Prueba final en Android — completar con un dispositivo conectado
+
+[ ] Instalar delivery/Kawsay-Estancias-RDA3.apk en Android ARM64, versión 6 o superior.
+[ ] Abrir sin sesión y ver el catálogo real de Azure.
+[ ] Actualizar en la web un alojamiento de prueba y comprobar su aparición en
+    móvil con pull-to-refresh o tras 12 segundos (sin reinstalar).
+[ ] Abrir un alojamiento, volver y tocar el mismo de nuevo.
+[ ] Sin conexión: mensaje comprensible, conserva los últimos datos reales.
+[ ] API sin resultados: No hay servicios disponibles y Reintentar.
+[ ] Escoger entrada/salida futura, 2 habitaciones y 4 adultos; consultar un
+    alojamiento con capacidad e inventario para todo el rango.
+[ ] Verificar que el precio cotizado coincide con el canal cliente/web y que
+    el teléfono no añade ni elimina cargos por su cuenta.
+[ ] Verificar que el tipo no puede elegirse mientras no haya disponibilidad.
+[ ] Registrar una cuenta de huésped propia o entrar con una existente.
+[ ] Completar nombre/documento/teléfono y confirmar UNA reserva de prueba.
+[ ] Tocar dos veces: una sola reserva, un solo descuento de inventario.
+[ ] Cortar la conexión al comprar: reintentar conserva la misma clave y cuerpo.
+[ ] Cerrar/reabrir tras un resultado incierto: conserva el intento seguro.
+[ ] Mis Reservas muestra cantidades, ocupantes, fechas, total y estado reales.
+[ ] Voucher muestra el código real; el QR codifica BOOKING-RESERVA:<código>.
+[ ] Cancelar la reserva de prueba tras leer la advertencia de reembolso.
+[ ] Ver CANCELLED y el botón de cancelación oculto; comprobar stock en la web.
+[ ] Un sondeo anterior no devuelve visualmente la reserva a CONFIRMED.
+[ ] Comprobar una reserva fuera de plazo: la app informa posible penalidad y
+    muestra cualquier rechazo del servidor; no cambia la política en backend.
+[ ] Cerrar sesión: no quedan reservas de la cuenta anterior visibles.
+[ ] Recepción y limpieza siguen funcionando en la web existente.
+
+Las compras y cancelaciones de esta lista sí modifican datos reales.
+Utiliza únicamente reservas de prueba de tu propia cuenta. Las verificaciones
+automatizadas realizadas hasta ahora no ejecutaron estas mutaciones en Azure.

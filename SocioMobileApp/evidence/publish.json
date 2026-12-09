@@ -1,0 +1,9 @@
+﻿{
+    "date":  "2026-12-09T12:46:21.7597820+00:00",
+    "action":  "Publish",
+    "exitCode":  0,
+    "architecture":  "android-arm64",
+    "backendDeployment":  false,
+    "apk":  "delivery/Kawsay-Estancias-RDA3-android-arm64.apk",
+    "sha256":  "BAFCDF3D6EE6929B4170A5C3B58422DE3F43BECD126A530E231258DFDE058863"
+}

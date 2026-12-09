@@ -1,0 +1,112 @@
+MIGRACION NO DESTRUCTIVA DE AZURE - 8 DE DICIEMBRE DE 2026
+
+Estado comprobado
+-----------------
+La web de produccion usa el nuevo gateway:
+https://booking-prototipo-alojamientos.vercel.app/
+
+URL REST para actualizar el nodo existente en Booking:
+https://kawsay-alo-6ac3f73-gateway.agreeablesea-9344b1ea.chilecentral.azurecontainerapps.io/api/v2
+
+Health: agregar /alojamientos/health a esa URL REST.
+Resultado verificado: HTTP 200, HEALTHY.
+
+Azure nuevo
+-----------
+Suscripcion: 2bb199a1-fedd-46ad-b365-93b08d414e42
+Grupo: rg-kawsay-alo-rda3
+Region: Chile Central, permitida por las politicas de esta suscripcion.
+Contenedores: catalog, rooms, inventory, orders, reception, pricing,
+housekeeping, clients y gateway; cada uno con replicas minimas 0 y maximas 1.
+Imagenes: repositorio privado existente de Docker Hub.
+
+Se mantuvo el limite de gasto de Azure for Students en On. No se activo
+pago por uso. El consumo utiliza la asignacion estudiantil disponible;
+esta configuracion no garantiza que el credito dure indefinidamente.
+No se crearon PostgreSQL, ACR ni plan de App Service nuevos.
+
+Datos y proteccion
+------------------
+Se reutilizan la base Supabase de Sao Paulo, sus ocho esquemas y roles,
+las claves existentes y la configuracion compartida de RabbitMQ.
+No se copio una instantanea antigua sobre los datos vivos. No se borraron
+reservas ni se ejecutaron compras, cancelaciones o check-ins de prueba.
+La base de identidad usada por Vercel permanece en su proyecto existente.
+
+Azure Express no resuelve los servicios internos como el entorno clasico.
+Se usan las URL HTTPS asignadas por Azure. Los ocho servicios requieren
+la clave interna para POST /command: se comprobaron HTTP 401 sin clave y
+HTTP 200 con acceso a la base en todos ellos. El gateway mantiene la
+autenticacion de clientes, administradores e integraciones.
+
+Recuperacion de trabajo durable: Logic Apps Consumption cada 15 minutos.
+La ejecucion posterior al ajuste de conexiones termino en Succeeded.
+La primera ejecucion fallo antes de completar dicho ajuste. No se dejaron
+replicas minimas permanentes para resolver ese fallo.
+
+Validacion realizada
+--------------------
+- Nueve contenedores Succeeded y escala 0..1.
+- Ocho servicios con base UP y comandos anonimos rechazados.
+- Health general HEALTHY, catalogo y tipos de habitacion HTTP 200.
+- Entrada administrativa en la web publicada correcta.
+- Consultas administrativas: 8 alojamientos y 83 reservas.
+- Reservas administrativas sin sesion: HTTP 401.
+- 38 pruebas moviles correctas, incluidas lecturas del Azure nuevo.
+- APK actualizado generado; firma v1/v2/v3 valida; sin HTTP en claro,
+  sin copias de seguridad y sin modo depurable.
+- Fuentes del dominio, frontend y contratos sin cambios respecto de HEAD.
+- Contadores de inventario: 423 entregas historicas con confirmacion tanto
+  REST como RabbitMQ; cero pendientes al momento de la consulta.
+
+Limites de estas comprobaciones
+------------------------------
+La prueba AMQP aislada desde esta computadora agoto su tiempo de espera.
+Los contadores historicos no demuestran una publicacion AMQP nueva desde
+Chile. No se publicaron eventos de stock ficticios para forzar esa prueba.
+No se verifico una compra real en Booking ni la instalacion en telefono.
+El contrato de notificacion externa de check-out sigue pendiente de Booking.
+El build de Vercel reporto vulnerabilidades en dependencias existentes;
+no se actualizaron paquetes ni se aplico audit fix --force en esta migracion.
+
+Pendiente que debe realizar Booking
+----------------------------------
+Reemplazar la URL del nodo NODE_ALO_KAWSAY_E_FCKP por la URL REST nueva.
+Conservar el nodo, la clave y los identificadores; no registrar un duplicado.
+El NODE_ID interno sigue siendo NODE_ALO_KAWSAY.
+La ficha con la clave esta en el archivo ignorado:
+artifacts/azure-migration/FICHA-MIGRACION-PRIVADA.txt
+No compartir ese archivo en repositorios ni capturas publicas.
+
+APK actualizado
+---------------
+SocioMobileApp/delivery/Kawsay-Estancias-RDA3.apk
+SHA256: 1A0D00A9BE554E5ECD1CACF73DD3EC52679A6D724056269DB479A5461E0669D6
+Instalar esta version en el telefono; el APK anterior apuntaba al Azure viejo.
+
+Operacion y evidencia
+--------------------
+La configuracion privada operativa esta en:
+artifacts/azure-microservices/private.json
+La sesion nueva se mantiene separada en artifacts/azure-session-migration.
+Respaldo privado anterior: artifacts/azure-migration/source-private-backup.json.
+La suscripcion anterior y sus recursos no se eliminaron. Su URL no ofrece
+continuidad mientras la suscripcion este deshabilitada por falta de credito.
+
+Desde la raiz del proyecto:
+  node scripts/migrate-azure-subscription.cjs service-audit
+  node scripts/migrate-azure-subscription.cjs verify
+  node scripts/verify-azure-migration-web.cjs
+
+Evidencias sin datos personales:
+  artifacts/azure-migration/verification.json
+  artifacts/azure-migration/service-audit.json
+  artifacts/azure-migration/web-verification.json
+  artifacts/azure-migration/stock-delivery-audit.json
+  SocioMobileApp/evidence/tests-core.json
+  SocioMobileApp/evidence/apk-validation.json
+
+El script de migracion comprueba suscripcion Enabled y limite de gasto On.
+El script antiguo bloquea la recreacion de App Service, ACR y PostgreSQL
+cuando detecta la configuracion migrada. No ejecutar su flujo antiguo de
+alta de infraestructura. Las configuraciones privadas no deben versionarse.

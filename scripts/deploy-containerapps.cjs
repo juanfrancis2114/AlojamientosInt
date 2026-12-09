@@ -1,7 +1,7 @@
 ﻿// Staged migration: does not remove or stop the existing App Service deployment.
 const roles=['ms_catalog','ms_rooms','ms_inventory','ms_orders','ms_reception','ms_pricing','ms_housekeeping','ms_clients','gateway'];
 module.exports=async({config:c,save,az,jsonFile},phase)=>{
- const sub=c.subscription,group=c.group,region='brazilsouth';
+ const sub=c.subscription,group=c.group,region=c.region||'brazilsouth';
  c.containerApps=c.containerApps||{environment:c.app+'-consumption',tag:'2.3.0-scalezero-20261113',repository:'juanfrancis2114/kawsay-alojamientos',hosts:{}};
  const m=c.containerApps;save();
  const root=`/subscriptions/${sub}/resourceGroups/${group}/providers/Microsoft.App`;
@@ -86,8 +86,8 @@ module.exports=async({config:c,save,az,jsonFile},phase)=>{
   const secrets=[{name:'internal-key',value:c.internalKey}],registries=[];
   if(m.registryPassword){secrets.push({name:'dockerhub-password',value:m.registryPassword});registries.push({server:'docker.io',username:m.registryUsername,passwordSecretRef:'dockerhub-password'});}
   try{
-   const job=await request('put',root+'/jobs/'+c.app+'-recovery',{location:region,properties:{environmentId:m.environmentId,workloadProfileName:'Consumption',configuration:{triggerType:'Schedule',replicaTimeout:300,replicaRetryLimit:1,secrets,registries,scheduleTriggerConfig:{cronExpression:'*/5 * * * *',parallelism:1,replicaCompletionCount:1}},template:{containers:[{name:'recovery',image:'docker.io/'+m.repository+':gateway-'+m.tag,command:['node','-e',code],env:[{name:'INTERNAL_KEY',secretRef:'internal-key'}],resources:{cpu:0.25,memory:'0.5Gi'}}]}}});
-   m.recoveryMechanism='containerapps-job';save();console.log(JSON.stringify({job:job.name,state:job.properties.provisioningState,schedule:'cada 5 minutos, sin proceso permanente'}));
+   const job=await request('put',root+'/jobs/'+c.app+'-recovery',{location:region,properties:{environmentId:m.environmentId,workloadProfileName:'Consumption',configuration:{triggerType:'Schedule',replicaTimeout:300,replicaRetryLimit:1,secrets,registries,scheduleTriggerConfig:{cronExpression:'*/15 * * * *',parallelism:1,replicaCompletionCount:1}},template:{containers:[{name:'recovery',image:'docker.io/'+m.repository+':gateway-'+m.tag,command:['node','-e',code],env:[{name:'INTERNAL_KEY',secretRef:'internal-key'}],resources:{cpu:0.25,memory:'0.5Gi'}}]}}});
+   m.recoveryMechanism='containerapps-job';save();console.log(JSON.stringify({job:job.name,state:job.properties.provisioningState,schedule:'cada 15 minutos, sin proceso permanente'}));
   }catch(error){
    if(!error.message.includes('ExpressEnvironmentResourceNotSupported'))throw error;
    await require('./containerapps-recovery.cjs')({config:c,save,az,jsonFile});

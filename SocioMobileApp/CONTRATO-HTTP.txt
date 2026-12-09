@@ -1,0 +1,76 @@
+Contrato HTTP descubierto para la app móvil de Kawsay
+
+A = https://kawsay-alo-6ac3f73-gateway.agreeablesea-9344b1ea.chilecentral.azurecontainerapps.io/api/v2/
+B = https://booking-prototipo-alojamientos.vercel.app/
+
+No hay una nueva API v3. Los ejemplos de la guía eran marcadores de posición.
+Las versiones y rutas siguientes ya existen y se conservan.
+
+FUNCIÓN                 MÉTODO Y RUTA                                 RESPUESTA
+Catálogo                GET A/alojamientos?page=1&limit=50              {data:[],metadata:{has_next,...}}
+Detalle                 GET A/alojamientos/{id}                         Objeto: id,nombre,destino,direccion,descripcion,fotos,...
+Tipos y planes          GET A/alojamientos/{id}/habitaciones            {alojamientoId,habitaciones:[{codigo,nombre,capacidadAdultos,capacidadNinos,precioBaseNoche,habitacionesTotales,planesTarifa}]}
+Disponibilidad cliente  POST B/api/v2/web/availability                  {data:{available,products:[{id,total_price,nights,cancellation}]}}
+Previsualizar compra    POST B/api/v2/web/orders/preview                {data:{order_preview_id,total_price,checkin,checkout,nights}}
+Crear reserva           POST B/api/v2/web/orders/create                 201 {order_id,locator,status,total_price,guests,canonical,...}
+Mis reservas            GET B/api/v2/web/orders                         {data:[reserva,...],request_id,next_page}
+Detalle de reserva      GET B/api/v2/web/orders/{id}                    Reserva con canonical y datos completos (ruta existente; el voucher usa el objeto ya obtenido)
+Cancelar                POST B/api/v2/web/orders/{id}/cancel            Reserva actualizada; estado real en canonical.estado
+Iniciar sesión          POST B/api/v1/auth/login                        {user,access_token,token_type,expires_in}
+Registrarse             POST B/api/v1/auth/register                     Mismo formato de sesión
+Validar mi sesión       GET B/api/v1/auth/me                            Usuario autenticado
+Estado de sesión        GET B/api/v1/auth/session                       {user:null|objeto}; comprobación pública de conectividad
+Cerrar sesión           POST B/api/v1/auth/logout                       {ok:true}
+
+CUERPOS EXACTOS DEL CLIENTE (sin campos administrativos)
+availability:
+  {accommodation:<id>,checkin:"YYYY-MM-DD",checkout:"YYYY-MM-DD",
+   guests:{number_of_rooms:<n>,number_of_adults:<n>,children:[<edad>,...]}}
+preview:
+  {product_id:<id firmado de products>,accommodation_id:<id del hotel>}
+create:
+  {order_preview_id:<id firmado>,
+   customer_details:{first_name:<nombres>,last_name:<apellidos>,
+     tipoDocumento:"CEDULA"|"RUC"|"PASAPORTE",identificacion:<documento>,telefono:<teléfono>}}
+cancel:
+  {}
+login:
+  {email:<correo>,password:<contraseña>}
+register:
+  {email:<correo>,password:<contraseña>,name:<nombre>}
+logout:
+  {}
+
+Cabeceras por solicitud, nunca DefaultRequestHeaders mutables:
+Accept: application/json
+Content-Type: application/json cuando hay cuerpo
+X-Correlation-ID: UUID nuevo, sin datos del huésped
+Authorization: Bearer <token DEL USUARIO>, solo en B y en rutas protegidas
+Idempotency-Key: UUID v4 estable para create y cancel
+
+El BFF transforma cancel {} en {solicitadoPor:"CLIENTE"} al llamar al contrato.
+El BFF transforma create usando la cotización firmada y el correo de la sesión.
+No se envía client_id inventado ni se hace una llamada administrativa a clientes.
+El servidor existente realiza la creación/reutilización del huésped.
+
+Timeout de lectura: 20 segundos, incluido leer el cuerpo.
+Timeout de compra/cancelación: 45 segundos. No hay reintento automático ciego.
+La clave de idempotencia persiste antes de comprar. Una respuesta incierta
+conserva la intención y obliga a reintentar con la misma clave o comprobar reservas.
+
+FUENTES LOCALES LEÍDAS SIN EDITAR
+src/modules/alojamientos/azure-web.ts — rutas BFF, formas y transformaciones.
+src/modules/alojamientos/alojamientos.controller.ts — login, registro, sesión.
+src/modules/alojamientos/alojamientos.service.ts — autorización y rol customer.
+src/modules/alojamientos/jwt-auth.ts — token de sesión de usuario, audiencia web.
+microservices/runtime/gateway.cjs — catálogo, tipos y autenticación de integración.
+microservices/runtime/ms_orders.cjs — política real y snapshot de la reserva.
+contracts/canonical/rda2-v2.2.0/alojamientos-openapi-v2.yaml — contrato RDA2 inmutable.
+
+LÍMITES DEL ACCESO EXISTENTE
+- Tipos: el BFF usa SUITE_DELUXE; no se vende otro tipo fingiendo que es ese.
+- Plan: el BFF selecciona el predeterminado; no se inventa selección de planes.
+- Disponibilidad: la cotización es por todas las habitaciones y todas las noches.
+  No retiene inventario. El POST puede responder falta de stock.
+- Se muestran únicamente reservas autorizadas por el servidor para la cuenta.
+- No hay consola administrativa, check-in físico ni limpieza en la app.

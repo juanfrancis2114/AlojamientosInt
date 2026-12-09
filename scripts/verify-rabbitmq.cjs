@@ -3,9 +3,10 @@ const fs=require('node:fs');const {randomUUID}=require('node:crypto');const amqp
 (async()=>{let connection;
  try{
   let url=process.env.RABBITMQ_URL;
+  if(!url&&fs.existsSync('artifacts/azure-microservices/private.json'))url=JSON.parse(fs.readFileSync('artifacts/azure-microservices/private.json')).rabbitmqUrl;
   if(!url&&process.argv[2]){const guide=fs.readFileSync(process.argv[2],'utf8');url=guide.match(/RABBITMQ_URL="(amqps:\/\/[^"\s]+)"/)?.[1];}
   if(!url)throw Error('Falta RABBITMQ_URL');
-  connection=await amqp.connect(url,{timeout:10000});connection.on('error',()=>{});
+  connection=await amqp.connect(url,{timeout:10000,clientProperties:{connection_name:'Kawsay: verificacion aislada de RabbitMQ'}});connection.on('error',()=>{});
   const ch=await connection.createConfirmChannel();ch.on('error',()=>{});
   await ch.assertExchange('booking.events','topic',{durable:true});
   const route='kawsay.verification.'+randomUUID(),queue=await ch.assertQueue('',{exclusive:true,autoDelete:true});await ch.bindQueue(queue.queue,'booking.events',route);

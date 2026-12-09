@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="SocioMobileApp.AppShell" FlyoutBehavior="Disabled" Title="Kawsay Estancias">
+<TabBar Shell.TabBarBackgroundColor="White" Shell.TabBarForegroundColor="#183F37" Shell.TabBarTitleColor="#183F37" Shell.TabBarUnselectedColor="#626F67">
+ <ShellContent x:Name="CatalogoRoot" Title="Explorar" Route="catalogo" Icon="nav_explore.png" />
+ <ShellContent x:Name="ReservasRoot" Title="Reservas" Route="reservas" Icon="nav_bookings.png" />
+ <ShellContent x:Name="CuentaRoot" Title="Cuenta" Route="cuenta" Icon="nav_account.png" />
+</TabBar>
+</Shell>

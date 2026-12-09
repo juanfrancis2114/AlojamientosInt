@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-09T12:47:14.463Z",
+  "head": "dc9cf67a4a38d69c9d0854866579cb20043693ed",
+  "backendUnchanged": true,
+  "protectedPaths": [
+    "src",
+    "frontend",
+    "microservices",
+    "contracts",
+    "supabase",
+    "package.json",
+    "package-lock.json",
+    "compose.microservices.yml",
+    "docker-compose.yml"
+  ],
+  "preexistingTrackedChanges": [
+    "scripts/deploy-microservices-azure.cjs",
+    "scripts/verify-rabbitmq.cjs"
+  ],
+  "deploymentConfigurationChanges": [
+    ".dockerignore",
+    ".vercelignore",
+    "scripts/containerapps-recovery.cjs",
+    "scripts/deploy-containerapps.cjs"
+  ],
+  "mobileSourceFilesScanned": 64,
+  "privateSecretMatches": 0,
+  "contracts": {
+    "contracts/alojamientos-integration.proto": "ae0e3c43f2de728aab24d4945c3272c69a087a593a81e77fc82240d34eb4e3cc",
+    "contracts/alojamientos-openapi.yaml": "4b64f778c9d31d99bd983304b57013ffd366ec0fa78849c7ca8eb1f1527a87e1",
+    "contracts/atracciones-openapi.yaml": "fcaa9a094f465bb1d6ab2a78d2a71acff2ce135cf02caf78ddb4ab30c9b8e9eb",
+    "contracts/autos-openapi.yaml": "9950094b9acc01d75318a9b1ff7188c12216e8143754421597fb04c598d448b2",
+    "contracts/canonical/rda2-v2.2.0/alojamientos-openapi-v2.yaml": "e9273fc5bc3b77edf6d70e31ac34221bbce7c826a5bc5798b20e9296a7d74bd6",
+    "contracts/canonical/rda2-v2.2.0/inventory.proto": "e5a3661bd8897ab13a6368ac962b3ed8f253049951993d4d857ca95210434f31",
+    "contracts/canonical/rda2-v2.2.0/manifest.json": "915dfdf3e9543ffca8dc33381af3746f367ebd15ca8884ee559efe7c8e676af0",
+    "contracts/kawsay-estancias-openapi.yaml": "298da6bcdee9c31a7622765f3b68fd4ff2bd1079b525d2c03f45593dff41ce19",
+    "contracts/vuelos-openapi.yaml": "6bfdecdcdcb0dcc4e66c05eaca391be9c534cb80548d695c027bfbaec0de36a1"
+  },
+  "backendDeployment": true,
+  "databaseMigration": false
+}

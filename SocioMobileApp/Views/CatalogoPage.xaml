@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:vm="clr-namespace:SocioMobileApp.ViewModels" xmlns:m="clr-namespace:Kawsay.Mobile.Core;assembly=Kawsay.Mobile.Core" x:Class="SocioMobileApp.Views.CatalogoPage" x:DataType="vm:CatalogoViewModel" Title="Explorar" Shell.NavBarIsVisible="False">
+ <Grid RowDefinitions="Auto,*" RowSpacing="0">
+  <Grid Padding="22,18,22,12" ColumnDefinitions="*,Auto">
+   <VerticalStackLayout Spacing="2"><Label Text="kawsay" FontSize="29" FontFamily="OpenSansSemibold" CharacterSpacing="-1" /><Label Text="ESTANCIAS CON IDENTIDAD" Style="{StaticResource Eyebrow}" FontSize="8" CharacterSpacing="1.8" /></VerticalStackLayout>
+   <Border Grid.Column="1" BackgroundColor="#EAF0E5" StrokeThickness="0" Padding="12,7" StrokeShape="RoundRectangle 14" VerticalOptions="Center"><Label Text="ECUADOR" Style="{StaticResource Eyebrow}" FontSize="9" CharacterSpacing="1.3" /></Border>
+  </Grid>
+  <RefreshView Grid.Row="1" IsRefreshing="{Binding IsRefreshing, Mode=TwoWay}" Command="{Binding RefreshCatalogoCommand}">
+   <CollectionView x:Name="ListaCatalogo" ItemsSource="{Binding Servicios}" SelectionMode="Single" SelectionChanged="Selected" Margin="20,0" ItemSizingStrategy="MeasureAllItems">
+    <CollectionView.Header>
+     <VerticalStackLayout Padding="2,12,2,16" Spacing="12">
+      <Label Text="Un lugar para&#10;desconectar." Style="{StaticResource PageHeading}" FontSize="32" />
+      <Label Text="Descubre tu próxima estancia en Ecuador." TextColor="#626F67" FontSize="14" />
+      <Border Padding="2" StrokeShape="RoundRectangle 16"><SearchBar Text="{Binding Busqueda}" Placeholder="Buscar alojamiento o ciudad" BackgroundColor="Transparent" TextColor="#183F37" PlaceholderColor="#626F67" FontSize="14" HeightRequest="50" SearchButtonPressed="Search" /></Border>
+      <Grid ColumnDefinitions="*,Auto"><Label Text="{Binding ResultadoTexto}" Style="{StaticResource FieldLabel}" VerticalOptions="Center" /><Button Grid.Column="1" Text="Actualizar ↻" Style="{StaticResource QuietButton}" FontSize="12" Command="{Binding RefreshCatalogoCommand}" SemanticProperties.Description="Actualizar alojamientos" /></Grid>
+      <Label Text="{Binding Aviso}" Style="{StaticResource Feedback}" />
+     </VerticalStackLayout>
+    </CollectionView.Header>
+    <CollectionView.EmptyView><VerticalStackLayout Padding="24,28" Spacing="14"><Image Source="stay_placeholder.png" HeightRequest="68" WidthRequest="68" /><ActivityIndicator IsRunning="{Binding Cargando}" IsVisible="{Binding Cargando}" /><Label Text="{Binding MensajeVacio}" HorizontalTextAlignment="Center" /><Button Text="Actualizar alojamientos" Style="{StaticResource SecondaryButton}" Command="{Binding RefreshCatalogoCommand}" /></VerticalStackLayout></CollectionView.EmptyView>
+    <CollectionView.ItemTemplate><DataTemplate x:DataType="m:ServicioModel">
+     <Border Padding="0" Margin="0,0,0,20" StrokeShape="RoundRectangle 22">
+      <Grid RowDefinitions="192,Auto">
+       <Grid BackgroundColor="#E7ECDD"><VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="8" IsVisible="{Binding SinFoto}"><Image Source="stay_placeholder.png" HeightRequest="64" WidthRequest="64" /><Label Text="Fotografía no disponible" Style="{StaticResource Caption}" /></VerticalStackLayout><Image Source="{Binding FotoPrincipal}" Aspect="AspectFill" HeightRequest="192" SemanticProperties.Description="Fotografía del alojamiento" /></Grid>
+       <VerticalStackLayout Grid.Row="1" Padding="17,15,17,17" Spacing="8">
+        <Label Text="{Binding Ciudad}" Style="{StaticResource Eyebrow}" CharacterSpacing="1.2" />
+        <Label Text="{Binding Titulo}" FontSize="20" FontFamily="OpenSansSemibold" LineBreakMode="WordWrap" />
+        <BoxView HeightRequest="1" Color="#EDF0E7" Margin="0,3" />
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8"><VerticalStackLayout Spacing="2"><Label Text="{Binding PrecioImporte}" FontSize="21" FontFamily="OpenSansSemibold" /><Label Text="Tarifa base por noche" Style="{StaticResource Caption}" /></VerticalStackLayout><Border Grid.Column="1" Padding="13,10" BackgroundColor="#EAF0E5" StrokeThickness="0" StrokeShape="RoundRectangle 13" VerticalOptions="Center"><Label Text="Explorar  →" FontSize="12" FontFamily="OpenSansSemibold" /></Border></Grid>
+       </VerticalStackLayout>
+      </Grid>
+     </Border>
+    </DataTemplate></CollectionView.ItemTemplate>
+    <CollectionView.Footer><Label Text="Desliza hacia abajo para actualizar." Style="{StaticResource Caption}" HorizontalTextAlignment="Center" Margin="12,0,12,24" /></CollectionView.Footer>
+   </CollectionView>
+  </RefreshView>
+ </Grid>
+</ContentPage>
